@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Resmi Desa Bantik — Kec. Bolaang Timur, Kab. Bolaang Mongondow</title>
+<meta name="description" content="Website resmi Desa Bantik, Kecamatan Bolaang Timur, Kabupaten Bolaang Mongondow (Bolmong) — profil desa, berita, potensi, wisata, layanan publik, dan Toko Bahan Pangan &amp; UMKM Desa.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ============================================================
+   DESAIN TOKEN — Website Desa
+   Palet: hijau tua (kewibawaan), hijau sawah, emas padi (aksen),
+   krem hangat (latar), coklat tanah (teks)
+   ============================================================ */
+:root{
+  --hijau-tua: #24402B;
+  --hijau-tua-2: #1a3020;
+  --hijau-sawah: #5C7A45;
+  --emas-padi: #B8862E;
+  --emas-terang: #D9A94A;
+  --krem: #F5F3E7;
+  --krem-2: #EDE9D8;
+  --putih: #FFFEFB;
+  --coklat: #3A2E22;
+  --coklat-muda: #6B5D4C;
+  --garis: #DCD5C0;
+  --merah: #B5432D;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius: 14px;
+  --shadow: 0 10px 30px -12px rgba(36,64,43,0.25);
+  --container: 1180px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family: var(--font-body);
+  color: var(--coklat);
+  background: var(--krem);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(36,64,43,0.05) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+/* ---------- Animasi & efek "hidup" ---------- */
+@keyframes fadeInUp{ from{opacity:0; transform:translateY(26px);} to{opacity:1; transform:translateY(0);} }
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+@keyframes kenburns{ 0%{transform:scale(1.06);} 100%{transform:scale(1.16);} }
+@keyframes floatSoft{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+@keyframes dashMove{ to{ background-position: 40px 0, -40px 0; } }
+
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.22,.68,0,1.01), transform .8s cubic-bezier(.22,.68,0,1.01);}
+.reveal.in{opacity:1; transform:translateY(0);}
+.reveal-stagger > *{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+.reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+.reveal-stagger.in > *:nth-child(1){transition-delay:.05s;}
+.reveal-stagger.in > *:nth-child(2){transition-delay:.12s;}
+.reveal-stagger.in > *:nth-child(3){transition-delay:.19s;}
+.reveal-stagger.in > *:nth-child(4){transition-delay:.26s;}
+.reveal-stagger.in > *:nth-child(5){transition-delay:.33s;}
+.reveal-stagger.in > *:nth-child(6){transition-delay:.4s;}
+.reveal-stagger.in > *:nth-child(7){transition-delay:.47s;}
+.reveal-stagger.in > *:nth-child(8){transition-delay:.54s;}
+
+.weave-divider{
+  background-size:56px 14px, 56px 14px;
+  animation: dashMove 6s linear infinite;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit; cursor:pointer;}
+.container{max-width:var(--container); margin:0 auto; padding:0 24px;}
+:focus-visible{outline:3px solid var(--emas-padi); outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+/* ---------- Elemen khas: anyaman/weave divider ---------- */
+.weave-divider{
+  height:14px;
+  width:100%;
+  background-image: repeating-linear-gradient(45deg, var(--emas-padi) 0 3px, transparent 3px 10px),
+                     repeating-linear-gradient(-45deg, var(--hijau-sawah) 0 3px, transparent 3px 10px);
+  opacity:0.9;
+}
+.weave-divider.dark{
+  background-image: repeating-linear-gradient(45deg, var(--emas-terang) 0 3px, transparent 3px 10px),
+                     repeating-linear-gradient(-45deg, rgba(255,255,255,0.25) 0 3px, transparent 3px 10px);
+}
+
+/* ---------- Eyebrow / label kecil ---------- */
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family: var(--font-mono);
+  font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+  color: var(--emas-padi); font-weight:600; margin-bottom:10px;
+}
+.eyebrow::before{content:""; width:18px; height:2px; background:var(--emas-padi); display:inline-block;}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  position:sticky; top:0; z-index:200;
+  background: var(--putih);
+  border-bottom:1px solid var(--garis);
+  transition: box-shadow .3s ease, padding .3s ease;
+}
+.navbar.scrolled{ box-shadow:0 8px 24px -10px rgba(36,64,43,0.18); }
+.brand-logo{ transition: transform .3s ease; }
+.brand:hover .brand-logo{ transform: rotate(-6deg) scale(1.06); }
+.nav-container{
+  max-width:var(--container); margin:0 auto; padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand-logo{width:46px; height:46px; border-radius:50%; object-fit:cover; background:var(--hijau-tua); flex-shrink:0;}
+.brand-text{display:flex; flex-direction:column; line-height:1.2;}
+.brand-name{font-family:var(--font-display); font-weight:700; font-size:18px; color:var(--hijau-tua);}
+.brand-sub{font-size:11.5px; color:var(--coklat-muda); font-family:var(--font-mono);}
+.nav-links{display:flex; align-items:center; gap:26px;}
+.nav-links a{font-weight:600; font-size:14.5px; color:var(--coklat); position:relative; padding:6px 0;}
+.nav-links a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--emas-padi); transition:width .25s;}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex; align-items:center; gap:12px;}
+.btn-operator{
+  display:flex; align-items:center; gap:8px;
+  background:var(--hijau-tua); color:var(--putih);
+  padding:9px 16px; border-radius:999px; font-size:13.5px; font-weight:700;
+  transition:background .2s;
+}
+.btn-operator:hover{background:var(--hijau-tua-2);}
+.nav-toggle{display:none; background:none; border:none; font-size:22px; color:var(--hijau-tua);}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex; align-items:center; gap:8px; padding:13px 26px; border-radius:999px; font-weight:700; font-size:14.5px; border:2px solid transparent; transition:all .25s cubic-bezier(.22,.68,0,1.01);}
+.btn-primary{background:var(--emas-padi); color:var(--putih); box-shadow:0 10px 24px -10px rgba(184,134,46,0.7);}
+.btn-primary:hover{background:var(--emas-terang); transform:translateY(-3px); box-shadow:0 16px 28px -10px rgba(184,134,46,0.85);}
+.btn-outline{border-color:rgba(255,255,255,0.7); color:var(--putih);}
+.btn-outline:hover{background:rgba(255,255,255,0.15); transform:translateY(-3px);}
+.btn-solid-green{background:var(--hijau-tua); color:var(--putih);}
+.btn-solid-green:hover{background:var(--hijau-tua-2); transform:translateY(-2px);}
+.btn-ghost{background:var(--krem-2); color:var(--hijau-tua);}
+.btn-ghost:hover{background:var(--garis);}
+.btn-danger{background:#fbe4de; color:var(--merah);}
+.btn-danger:hover{background:#f6cdc1;}
+.btn-sm{padding:8px 14px; font-size:13px; border-radius:8px;}
+.btn-operator{ position:relative; overflow:hidden; }
+.btn-operator:hover{ transform:translateY(-2px); box-shadow:0 10px 20px -8px rgba(36,64,43,0.5); }
+
+/* ---------- Hero ---------- */
+.hero{position:relative; min-height:640px; display:flex; align-items:flex-end; overflow:hidden; color:var(--putih);}
+.hero-slides{position:absolute; inset:0;}
+.hero-slide{position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1.4s ease; transform:scale(1.06);}
+.hero-slide.active{opacity:1; animation: kenburns 9s ease-out forwards;}
+.hero-overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(24,40,20,0.35) 0%, rgba(20,32,18,0.55) 55%, rgba(15,24,14,0.92) 100%);}
+.hero-overlay::after{content:""; position:absolute; inset:0; background-image:radial-gradient(circle, rgba(217,169,74,0.35) 1.5px, transparent 1.5px); background-size:22px 22px; opacity:0.18; mix-blend-mode:overlay;}
+.hero-content{position:relative; z-index:2; max-width:var(--container); margin:0 auto; padding:120px 24px 90px; width:100%;}
+.hero-content .eyebrow{animation: fadeInUp .8s cubic-bezier(.22,.68,0,1.01) both;}
+.hero-content h1{font-family:var(--font-display); font-size:clamp(32px,5.4vw,58px); font-weight:700; line-height:1.08; max-width:720px; margin-bottom:16px; animation: fadeInUp .9s .1s cubic-bezier(.22,.68,0,1.01) both;}
+.hero-content p{font-size:16.5px; max-width:560px; color:rgba(255,255,255,0.88); margin-bottom:28px; animation: fadeInUp .9s .2s cubic-bezier(.22,.68,0,1.01) both;}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap; animation: fadeInUp .9s .32s cubic-bezier(.22,.68,0,1.01) both;}
+.hero-dots{position:absolute; z-index:3; right:28px; bottom:28px; display:flex; flex-direction:column; gap:8px;}
+.hero-dot{width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.4); border:none; padding:0; transition:.2s;}
+.hero-dot.active{background:var(--emas-terang); width:11px; height:11px;}
+
+/* ---------- Stat bar (mengambang di atas hero) ---------- */
+.stats-bar{position:relative; z-index:5; margin-top:-64px;}
+.stats-container{
+  max-width:var(--container); margin:0 auto; padding:0 24px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  background:var(--garis); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+}
+.stat-card{background:var(--putih); padding:26px 20px; text-align:center; transition:background .25s ease;}
+.stat-card:hover{background:var(--krem);}
+.stat-icon{width:46px; height:46px; margin:0 auto 12px; color:var(--emas-padi); font-size:20px; background:linear-gradient(160deg, var(--krem-2), var(--krem)); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:transform .3s ease;}
+.stat-card:hover .stat-icon{transform:scale(1.1) rotate(-4deg);}
+.stat-number{font-family:var(--font-mono); font-size:27px; font-weight:600; color:var(--hijau-tua);}
+.stat-label{font-size:12.5px; color:var(--coklat-muda); margin-top:2px; text-transform:uppercase; letter-spacing:.04em;}
+
+/* ---------- Section umum ---------- */
+.section{padding:90px 0 70px;}
+.section-head{max-width:640px; margin-bottom:44px; position:relative;}
+.section-head h2{font-family:var(--font-display); font-size:clamp(26px,3.4vw,36px); font-weight:700; color:var(--hijau-tua); margin-bottom:14px; position:relative; display:inline-block;}
+.section-head h2::after{content:""; position:absolute; left:0; bottom:-10px; width:52px; height:3px; border-radius:3px; background:linear-gradient(90deg, var(--emas-padi), var(--emas-terang));}
+.section-head p{color:var(--coklat-muda); font-size:15.5px; margin-top:6px;}
+.section-foot{margin-top:36px; display:flex; justify-content:center;}
+.section.alt{background:var(--putih);}
+
+/* ---------- Sambutan Kepala Desa ---------- */
+.sambutan-grid{display:grid; grid-template-columns:340px 1fr; gap:52px; align-items:center;}
+.sambutan-photo{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); position:relative; aspect-ratio:4/5; background:var(--krem-2);}
+.sambutan-photo::before{content:""; position:absolute; inset:-10px auto auto -10px; width:70px; height:70px; border-top:3px solid var(--emas-padi); border-left:3px solid var(--emas-padi); border-radius:14px 0 0 0; z-index:2; pointer-events:none;}
+.sambutan-photo::after{content:""; position:absolute; inset:auto -10px -10px auto; width:70px; height:70px; border-bottom:3px solid var(--emas-padi); border-right:3px solid var(--emas-padi); border-radius:0 0 14px 0; z-index:2; pointer-events:none;}
+.sambutan-photo img{width:100%; height:100%; object-fit:cover;}
+.sambutan-text q{font-family:var(--font-display); font-size:19px; font-style:italic; color:var(--coklat); display:block; margin-bottom:20px; line-height:1.6;}
+.sambutan-name{font-family:var(--font-display); font-weight:700; color:var(--hijau-tua); font-size:17px;}
+.sambutan-role{font-size:13px; color:var(--coklat-muda); font-family:var(--font-mono);}
+
+/* ---------- Visi Misi ---------- */
+.vm-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.vm-card{background:var(--putih); border:1px solid var(--garis); border-radius:var(--radius); padding:32px; transition:transform .3s cubic-bezier(.22,.68,0,1.01), box-shadow .3s ease;}
+.vm-card:hover{transform:translateY(-5px); box-shadow:var(--shadow);}
+.vm-card i{color:var(--emas-padi); font-size:22px; margin-bottom:16px; width:52px; height:52px; border-radius:14px; background:linear-gradient(160deg, var(--krem-2), var(--krem)); display:flex; align-items:center; justify-content:center;}
+.vm-card h3{font-family:var(--font-display); font-size:19px; color:var(--hijau-tua); margin-bottom:10px;}
+.vm-card p{color:var(--coklat-muda); font-size:14.5px;}
+
+/* ---------- Grid kartu (berita/potensi/wisata) ---------- */
+.card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.card{background:var(--putih); border-radius:var(--radius); overflow:hidden; border:1px solid var(--garis); transition:transform .35s cubic-bezier(.22,.68,0,1.01), box-shadow .35s ease, border-color .35s ease;}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow); border-color:transparent;}
+.card-img{aspect-ratio:16/10; background:var(--krem-2); overflow:hidden;}
+.card-img img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+.card:hover .card-img img{transform:scale(1.08);}
+.card-body{padding:20px;}
+.card-tag{font-family:var(--font-mono); font-size:11px; color:var(--emas-padi); text-transform:uppercase; letter-spacing:.06em; font-weight:600;}
+.card h3{font-family:var(--font-display); font-size:18px; margin:8px 0 8px; color:var(--hijau-tua); line-height:1.3;}
+.card p{font-size:14px; color:var(--coklat-muda);}
+.card-meta{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--coklat-muda); margin-top:12px; font-family:var(--font-mono);}
+
+.empty-state{
+  border:1.5px dashed var(--garis); border-radius:var(--radius); padding:50px 24px;
+  text-align:center; color:var(--coklat-muda); background:var(--krem-2);
+}
+.empty-state i{font-size:26px; color:var(--emas-padi); margin-bottom:10px; display:block;}
+
+/* ---------- Galeri ---------- */
+.gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+.gallery-item{position:relative; aspect-ratio:1/1; border-radius:10px; overflow:hidden; cursor:pointer; background:var(--krem-2); box-shadow:0 4px 14px -8px rgba(36,64,43,0.2); transition:box-shadow .3s ease;}
+.gallery-item:hover{box-shadow:0 14px 28px -10px rgba(36,64,43,0.35);}
+.gallery-item img{width:100%; height:100%; object-fit:cover; transition:transform .45s cubic-bezier(.22,.68,0,1.01);}
+.gallery-item:hover img{transform:scale(1.1) rotate(0.5deg);}
+.gallery-cap{position:absolute; inset:auto 0 0 0; padding:10px 12px; background:linear-gradient(0deg, rgba(0,0,0,0.65), transparent); color:#fff; font-size:12px; opacity:0; transition:.2s;}
+.gallery-item:hover .gallery-cap{opacity:1;}
+.lightbox{position:fixed; inset:0; background:rgba(15,20,12,0.92); display:none; align-items:center; justify-content:center; z-index:900; padding:30px;}
+.lightbox.show{display:flex;}
+.lightbox img{max-width:90vw; max-height:80vh; border-radius:8px;}
+.lightbox-cap{color:#fff; text-align:center; margin-top:14px; font-family:var(--font-mono); font-size:13px;}
+.lightbox-close{position:absolute; top:24px; right:30px; color:#fff; font-size:28px; background:none; border:none;}
+
+/* ---------- Peta & Kontak ---------- */
+.kontak-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch;}
+.map-wrap{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); min-height:380px;}
+.map-wrap iframe{width:100%; height:100%; min-height:380px; border:0;}
+.kontak-list li{display:flex; gap:14px; margin-bottom:20px; align-items:flex-start;}
+.kontak-list i{width:38px; height:38px; border-radius:10px; background:var(--krem-2); color:var(--emas-padi); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.kontak-list b{display:block; font-size:14.5px; color:var(--hijau-tua);}
+.kontak-list span{font-size:13.5px; color:var(--coklat-muda);}
+.sosmed-row{display:flex; gap:10px; margin-top:22px;}
+.sosmed-row a{width:40px; height:40px; border-radius:50%; background:var(--hijau-tua); color:#fff; display:flex; align-items:center; justify-content:center; transition:.2s;}
+.sosmed-row a:hover{background:var(--emas-padi);}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--hijau-tua-2); color:rgba(255,255,255,0.85);}
+.footer-top{padding:64px 0 40px;}
+.footer-grid{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px;}
+.footer-brand{display:flex; gap:12px; margin-bottom:14px;}
+.footer-brand-name{font-family:var(--font-display); font-weight:700; color:#fff; font-size:19px;}
+.footer-brand-sub{font-size:12.5px; color:rgba(255,255,255,0.6);}
+.footer p{font-size:13.5px; color:rgba(255,255,255,0.65); line-height:1.7;}
+.footer h4{font-family:var(--font-mono); font-size:12.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--emas-terang); margin-bottom:16px;}
+.footer-links li{margin-bottom:10px;}
+.footer-links a{font-size:13.5px; color:rgba(255,255,255,0.75);}
+.footer-links a:hover{color:var(--emas-terang);}
+.visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px;}
+.visit-item .n{font-family:var(--font-mono); font-size:18px; color:#fff; font-weight:600;}
+.visit-item .l{font-size:11px; color:rgba(255,255,255,0.55); text-transform:uppercase;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.12); padding:20px 0; text-align:center; font-size:12.5px; color:rgba(255,255,255,0.55);}
+.footer-bottom a{color:var(--emas-terang); font-weight:600;}
+
+/* ---------- Responsif ---------- */
+@media (max-width:980px){
+  .nav-links{position:fixed; top:70px; left:0; right:0; background:#fff; flex-direction:column; padding:20px 24px; gap:16px; border-bottom:1px solid var(--garis); transform:translateY(-130%); transition:transform .25s; z-index:150;}
+  .nav-links.open{transform:translateY(0);}
+  .nav-toggle{display:block;}
+  .stats-container{grid-template-columns:repeat(2,1fr);}
+  .sambutan-grid{grid-template-columns:1fr; gap:30px;}
+  .sambutan-photo{max-width:280px; margin:0 auto;}
+  .vm-grid{grid-template-columns:1fr;}
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+  .kontak-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr; gap:30px;}
+}
+@media (max-width:600px){
+  .card-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-container{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-content{padding:90px 20px 70px;}
+}
+
+/* ============================================================
+   TOKO BAHAN PANGAN & UMKM DESA
+   ============================================================ */
+.toko-toolbar{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:30px;
+  background:var(--putih); border:1px solid var(--garis); border-radius:var(--radius); padding:16px 18px;
+}
+.toko-toolbar .tk-search{flex:1; min-width:200px; position:relative;}
+.toko-toolbar .tk-search i{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--coklat-muda);}
+.toko-toolbar .tk-search input{width:100%; padding:11px 14px 11px 38px; border:1.5px solid var(--garis); border-radius:9px; font-family:inherit; font-size:14px; background:var(--krem);}
+.toko-toolbar select{padding:11px 14px; border:1.5px solid var(--garis); border-radius:9px; font-family:inherit; font-size:14px; background:var(--krem); color:var(--coklat);}
+.product-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.product-card{background:var(--putih); border:1px solid var(--garis); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; transition:transform .35s cubic-bezier(.22,.68,0,1.01), box-shadow .35s ease, border-color .35s ease;}
+.product-card:hover{transform:translateY(-6px); box-shadow:var(--shadow); border-color:transparent;}
+.product-img{aspect-ratio:1/1; background:var(--krem-2); position:relative; overflow:hidden;}
+.product-img img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+.product-card:hover .product-img img{transform:scale(1.08);}
+.product-stok{position:absolute; top:10px; left:10px; background:rgba(36,64,43,0.85); color:#fff; font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; padding:4px 9px; border-radius:999px;}
+.product-stok.habis{background:rgba(181,67,45,0.9);}
+.product-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1;}
+.product-kategori{font-family:var(--font-mono); font-size:10.5px; color:var(--emas-padi); text-transform:uppercase; letter-spacing:.06em; font-weight:700;}
+.product-body h3{font-family:var(--font-display); font-size:16.5px; color:var(--hijau-tua); line-height:1.3;}
+.product-desc{font-size:13px; color:var(--coklat-muda); flex:1;}
+.product-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px;}
+.price-tag{
+  position:relative; display:inline-flex; align-items:center; gap:6px;
+  background:var(--emas-padi); color:#fff; font-family:var(--font-mono); font-weight:700; font-size:13px;
+  padding:7px 14px 7px 20px; clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);
+}
+.price-tag .lubang{width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,0.85); margin-right:2px;}
+.price-tag small{font-weight:600; opacity:0.85; font-size:10.5px;}
+.qty-stepper{display:flex; align-items:center; border:1.5px solid var(--garis); border-radius:8px; overflow:hidden;}
+.qty-stepper button{background:var(--krem-2); border:none; width:30px; height:30px; color:var(--hijau-tua); font-weight:700; font-size:15px;}
+.qty-stepper button:hover{background:var(--garis);}
+.qty-stepper span{width:32px; text-align:center; font-family:var(--font-mono); font-size:13.5px;}
+.btn-cart{width:100%; justify-content:center; margin-top:10px; padding:11px 18px;}
+.btn-cart:disabled{opacity:0.5; cursor:not-allowed;}
+.toko-empty{grid-column:1/-1;}
+
+/* Tombol keranjang mengambang */
+.cart-fab{
+  position:fixed; right:26px; bottom:26px; z-index:850;
+  background:var(--hijau-tua); color:#fff; width:60px; height:60px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:22px; border:none;
+  box-shadow:0 12px 28px -8px rgba(36,64,43,0.55); transition:transform .2s, background .2s;
+  animation: floatSoft 3.4s ease-in-out infinite;
+}
+.cart-fab:hover{background:var(--hijau-tua-2); transform:translateY(-4px) scale(1.05); animation-play-state:paused;}
+.cart-fab .cart-count{
+  position:absolute; top:-6px; right:-6px; background:var(--emas-padi); color:#fff; font-family:var(--font-mono);
+  font-size:11.5px; font-weight:700; min-width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; padding:0 4px;
+}
+
+/* Panel keranjang */
+.cart-overlay{position:fixed; inset:0; background:rgba(15,20,12,0.5); z-index:900; display:none;}
+.cart-overlay.show{display:block;}
+.cart-drawer{
+  position:fixed; top:0; right:0; bottom:0; width:min(420px,100%); background:var(--putih); z-index:901;
+  display:flex; flex-direction:column; transform:translateX(100%); transition:transform .3s ease; box-shadow:-14px 0 34px rgba(0,0,0,0.18);
+}
+.cart-drawer.show{transform:translateX(0);}
+.cart-head{display:flex; align-items:center; justify-content:space-between; padding:20px 22px; border-bottom:1px solid var(--garis);}
+.cart-head h3{font-family:var(--font-display); font-size:19px; color:var(--hijau-tua);}
+.cart-close{background:var(--krem-2); border:none; width:34px; height:34px; border-radius:50%; color:var(--hijau-tua); font-size:15px;}
+.cart-body{flex:1; overflow-y:auto; padding:18px 22px;}
+.cart-item{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--garis);}
+.cart-item img{width:56px; height:56px; border-radius:8px; object-fit:cover; background:var(--krem-2); flex-shrink:0;}
+.cart-item-info{flex:1; min-width:0;}
+.cart-item-info b{display:block; font-size:14px; color:var(--hijau-tua);}
+.cart-item-info span{font-size:12.5px; color:var(--coklat-muda);}
+.cart-item-remove{background:none; border:none; color:var(--merah); font-size:13px;}
+.cart-foot{padding:18px 22px; border-top:1px solid var(--garis); background:var(--krem);}
+.cart-total-row{display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:15px; color:var(--hijau-tua); font-weight:700; margin-bottom:14px;}
+.cart-foot .form-group{margin-bottom:12px;}
+.cart-empty{text-align:center; padding:50px 10px; color:var(--coklat-muda);}
+.cart-empty i{font-size:30px; color:var(--emas-padi); margin-bottom:10px; display:block;}
+
+@media (max-width:980px){ .product-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:600px){ .product-grid{grid-template-columns:1fr 1fr;} .toko-toolbar{flex-direction:column; align-items:stretch;} }
+
+/* ============================================================
+   PANEL OPERATOR
+   ============================================================ */
+#operatorPanel{display:none; min-height:100vh; background:var(--krem);}
+.op-login-wrap{
+  min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(217,169,74,0.12) 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(92,122,69,0.18) 0, transparent 45%),
+    var(--hijau-tua-2);
+}
+.op-login-card{background:var(--putih); border-radius:var(--radius); padding:44px 38px; max-width:400px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,0.35); animation: fadeInUp .6s cubic-bezier(.22,.68,0,1.01) both;}
+.op-login-card .eyebrow{margin-bottom:14px;}
+.op-login-card h2{font-family:var(--font-display); font-size:24px; color:var(--hijau-tua); margin-bottom:6px;}
+.op-login-card > p{font-size:13.5px; color:var(--coklat-muda); margin-bottom:26px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block; font-size:13px; font-weight:700; color:var(--hijau-tua); margin-bottom:6px;}
+.form-group input, .form-group textarea, .form-group select{
+  width:100%; padding:11px 14px; border:1.5px solid var(--garis); border-radius:9px; font-family:inherit; font-size:14px; background:var(--krem);
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus{border-color:var(--emas-padi); background:#fff;}
+.form-group textarea{resize:vertical; min-height:90px;}
+.form-hint{font-size:12px; color:var(--coklat-muda); margin-top:5px;}
+.op-login-note{margin-top:18px; background:var(--krem-2); border-radius:9px; padding:12px 14px; font-size:12.5px; color:var(--coklat-muda);}
+.op-login-note b{color:var(--hijau-tua);}
+.login-error{background:#fbe4de; color:var(--merah); border-radius:8px; padding:10px 14px; font-size:13px; margin-bottom:14px; display:none;}
+
+.op-shell{display:grid; grid-template-columns:260px 1fr; min-height:100vh;}
+.op-sidebar{background:var(--hijau-tua-2); color:#fff; padding:26px 18px; display:flex; flex-direction:column;}
+.op-sidebar .brand{margin-bottom:30px; padding:0 8px;}
+.op-sidebar .brand-name{color:#fff;}
+.op-sidebar .brand-sub{color:rgba(255,255,255,0.55);}
+.op-nav{display:flex; flex-direction:column; gap:4px; flex:1;}
+.op-nav button{
+  display:flex; align-items:center; gap:12px; background:none; border:none; color:rgba(255,255,255,0.75);
+  padding:12px 14px; border-radius:9px; font-size:14px; text-align:left; font-weight:600; transition:.15s;
+}
+.op-nav button i{width:18px; text-align:center;}
+.op-nav button:hover{background:rgba(255,255,255,0.08); color:#fff;}
+.op-nav button.active{background:var(--emas-padi); color:#fff;}
+.op-sidebar-foot{display:flex; flex-direction:column; gap:8px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12);}
+.op-sidebar-foot a, .op-sidebar-foot button{
+  display:flex; align-items:center; gap:10px; font-size:13.5px; color:rgba(255,255,255,0.75); background:none; border:none; padding:10px 14px; border-radius:9px; font-weight:600;
+}
+.op-sidebar-foot a:hover, .op-sidebar-foot button:hover{background:rgba(255,255,255,0.08); color:#fff;}
+
+.op-main{padding:34px 40px; overflow-y:auto;}
+.op-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:12px;}
+.op-topbar h1{font-family:var(--font-display); font-size:26px; color:var(--hijau-tua);}
+.op-topbar p{font-size:13.5px; color:var(--coklat-muda);}
+.op-badge{background:var(--krem-2); padding:8px 14px; border-radius:999px; font-size:12.5px; color:var(--hijau-tua); font-family:var(--font-mono); display:flex; align-items:center; gap:8px;}
+.op-panel{display:none;}
+.op-panel.active{display:block;}
+.op-card{background:var(--putih); border:1px solid var(--garis); border-radius:var(--radius); padding:26px; margin-bottom:22px;}
+.op-card h3{font-family:var(--font-display); font-size:18px; color:var(--hijau-tua); margin-bottom:16px; display:flex; align-items:center; gap:10px;}
+.op-card h3 i{color:var(--emas-padi);}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.op-image-upload{
+  border:1.5px dashed var(--garis); border-radius:10px; padding:16px; display:flex; align-items:center; gap:16px; background:var(--krem);
+}
+.op-image-preview{width:80px; height:80px; border-radius:8px; object-fit:cover; background:var(--krem-2); flex-shrink:0;}
+.op-list{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+.op-list-item{display:flex; align-items:center; gap:14px; background:var(--krem); border:1px solid var(--garis); border-radius:10px; padding:10px 14px;}
+.op-list-thumb{width:52px; height:52px; border-radius:8px; object-fit:cover; background:var(--krem-2); flex-shrink:0;}
+.op-list-info{flex:1; min-width:0;}
+.op-list-info b{display:block; font-size:14px; color:var(--hijau-tua); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.op-list-info span{font-size:12px; color:var(--coklat-muda);}
+.op-list-actions{display:flex; gap:6px; flex-shrink:0;}
+.op-list-actions button{width:32px; height:32px; border-radius:7px; border:none; display:flex; align-items:center; justify-content:center;}
+.op-edit-btn{background:var(--krem-2); color:var(--hijau-tua);}
+.op-del-btn{background:#fbe4de; color:var(--merah);}
+.toast{
+  position:fixed; bottom:26px; right:26px; background:var(--hijau-tua); color:#fff; padding:14px 22px; border-radius:10px;
+  font-size:14px; font-weight:600; box-shadow:var(--shadow); z-index:1000; display:flex; align-items:center; gap:10px;
+  transform:translateY(120%); transition:transform .3s ease;
+}
+.toast.show{transform:translateY(0);}
+.stat-edit-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+@media (max-width:900px){
+  .op-shell{grid-template-columns:1fr;}
+  .op-sidebar{position:sticky; top:0; z-index:50; flex-direction:row; overflow-x:auto; align-items:center;}
+  .op-sidebar .brand{margin-bottom:0;}
+  .op-nav{flex-direction:row;}
+  .op-sidebar-foot{flex-direction:row; border:none; padding:0;}
+  .op-main{padding:24px 18px;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SITUS PUBLIK
+     ============================================================ -->
+<div id="publicSite">
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#beranda" class="brand">
+        <img class="brand-logo" id="logoImg" src="" alt="Logo Desa">
+        <div class="brand-text">
+          <span class="brand-name" id="brandName">Desa Bantik</span>
+          <span class="brand-sub" id="brandSub">Kec. Bolaang Timur · Kab. Bolmong</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil Desa</a>
+        <a href="#berita">Berita</a>
+        <a href="#potensi">Potensi &amp; Wisata</a>
+        <a href="#toko">Toko Desa</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#operator" class="btn-operator"><i class="fa-solid fa-user-gear"></i><span>Operator</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Sistem Informasi Desa</span>
+      <h1 id="heroTitle">Selamat Datang di Desa Bantik</h1>
+      <p id="heroSubtitle">Menyajikan informasi pemerintahan, kependudukan, dan potensi desa secara terbuka untuk seluruh warga.</p>
+      <div class="hero-actions">
+        <a href="#profil" class="btn btn-primary">Lihat Profil Desa</a>
+        <a href="#kontak" class="btn btn-outline">Hubungi Kami</a>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-container" id="statsContainer"></div>
+  </div>
+
+  <!-- SAMBUTAN -->
+  <section class="section" id="sambutan">
+    <div class="container">
+      <div class="sambutan-grid">
+        <div class="sambutan-photo">
+          <img id="sambutanPhoto" src="" alt="Foto Kepala Desa">
+        </div>
+        <div class="sambutan-text">
+          <span class="eyebrow">Sambutan</span>
+          <q id="sambutanQuote">Website ini kami hadirkan sebagai wujud keterbukaan informasi dan pelayanan publik yang lebih dekat dengan warga. Semoga bermanfaat dan mempererat komunikasi antara pemerintah desa dengan masyarakat.</q>
+          <div class="sambutan-name" id="sambutanName">Nama Kepala Desa</div>
+          <div class="sambutan-role">Kepala Desa Bantik</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="weave-divider"></div>
+
+  <!-- PROFIL / VISI MISI -->
+  <section class="section alt" id="profil">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Profil Desa</span>
+        <h2>Visi &amp; Misi Desa</h2>
+        <p id="profilDesc">Arah pembangunan desa disusun untuk mewujudkan masyarakat yang mandiri, sejahtera, dan berbudaya.</p>
+      </div>
+      <div class="vm-grid">
+        <div class="vm-card">
+          <i class="fa-solid fa-compass"></i>
+          <h3>Visi</h3>
+          <p id="visiText">Terwujudnya Desa Bantik yang mandiri, maju, dan berdaya saing berlandaskan gotong royong.</p>
+        </div>
+        <div class="vm-card">
+          <i class="fa-solid fa-list-check"></i>
+          <h3>Misi</h3>
+          <p id="misiText">Meningkatkan tata kelola pemerintahan yang transparan, mengembangkan potensi ekonomi warga, dan memperkuat pelayanan publik berbasis digital.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section class="section" id="berita">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Informasi Terkini</span>
+        <h2>Berita Desa</h2>
+        <p>Kabar terbaru seputar kegiatan dan pengumuman resmi dari pemerintah desa.</p>
+      </div>
+      <div class="card-grid" id="beritaGrid"></div>
+    </div>
+  </section>
+
+  <div class="weave-divider"></div>
+
+  <!-- POTENSI & WISATA -->
+  <section class="section alt" id="potensi">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Unggulan Desa</span>
+        <h2>Potensi &amp; Wisata Desa</h2>
+        <p>Ragam potensi ekonomi, produk unggulan, dan destinasi wisata yang dimiliki desa.</p>
+      </div>
+      <div class="card-grid" id="potensiGrid"></div>
+    </div>
+  </section>
+
+  <div class="weave-divider"></div>
+
+  <!-- TOKO BAHAN PANGAN & UMKM -->
+  <section class="section" id="toko">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Belanja Langsung dari Petani &amp; Perajin</span>
+        <h2>Toko Bahan Pangan &amp; UMKM Desa Bantik</h2>
+        <p>Pesan hasil bumi dan produk olahan warga langsung dari sumbernya. Setiap pembelian membantu menggerakkan
+          perekonomian petani, peternak, dan pelaku UMKM di Desa Bantik.</p>
+      </div>
+      <div class="toko-toolbar">
+        <div class="tk-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="tokoSearch" placeholder="Cari produk, misalnya: beras, kelapa, keripik...">
+        </div>
+        <select id="tokoFilterKategori">
+          <option value="">Semua Kategori</option>
+          <option value="Hasil Tani">Hasil Tani</option>
+          <option value="Hasil Ternak">Hasil Ternak</option>
+          <option value="Olahan UMKM">Olahan UMKM</option>
+          <option value="Kerajinan Tangan">Kerajinan Tangan</option>
+        </select>
+      </div>
+      <div class="product-grid" id="tokoGrid"></div>
+    </div>
+  </section>
+
+  <div class="weave-divider"></div>
+
+  <!-- GALERI -->
+  <section class="section" id="galeri">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Dokumentasi</span>
+        <h2>Galeri Foto</h2>
+        <p>Kumpulan foto kegiatan dan suasana Desa Bantik.</p>
+      </div>
+      <div class="gallery-grid" id="galeriGrid"></div>
+    </div>
+  </section>
+
+  <div class="weave-divider"></div>
+
+  <!-- KONTAK -->
+  <section class="section alt" id="kontak">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Hubungi Kami</span>
+        <h2>Kontak &amp; Lokasi Desa</h2>
+        <p>Kunjungi kantor desa atau hubungi kami melalui kontak berikut.</p>
+      </div>
+      <div class="kontak-grid">
+        <div class="map-wrap">
+          <iframe id="mapFrame" src="https://www.google.com/maps?q=Indonesia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div>
+          <ul class="kontak-list">
+            <li><i class="fa-solid fa-location-dot"></i><div><b>Alamat Kantor Desa</b><span id="kAlamat">Kantor Desa Bantik, Kec. Bolaang Timur, Kab. Bolaang Mongondow</span></div></li>
+            <li><i class="fa-solid fa-phone"></i><div><b>Telepon</b><span id="kTelp">0812-0000-0000</span></div></li>
+            <li><i class="fa-solid fa-envelope"></i><div><b>Email</b><span id="kEmail">desabantik@bolmongkab.go.id</span></div></li>
+            <li><i class="fa-solid fa-clock"></i><div><b>Jam Pelayanan</b><span id="kJam">Senin–Jumat, 08.00–15.00 WIB</span></div></li>
+          </ul>
+          <div class="sosmed-row" id="sosmedRow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="weave-divider dark"></div>
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img class="brand-logo" id="logoImgFooter" src="" alt="Logo Desa" style="width:40px;height:40px;">
+            <div>
+              <div class="footer-brand-name" id="footBrandName">Desa Bantik</div>
+              <div class="footer-brand-sub" id="footBrandSub">Kec. Bolaang Timur · Kab. Bolmong</div>
+            </div>
+          </div>
+          <p>Website resmi pemerintah desa sebagai media informasi, transparansi, dan pelayanan publik bagi seluruh warga.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#profil">Profil Desa</a></li>
+            <li><a href="#berita">Berita</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="#potensi">Potensi &amp; Wisata</a></li>
+            <li><a href="#toko">Toko Bahan Pangan &amp; UMKM</a></li>
+            <li><a href="#kontak">Kontak Desa</a></li>
+            <li><a href="#operator">Login Operator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Statistik Kunjungan</h4>
+          <div class="visit-grid">
+            <div class="visit-item"><div class="n" id="visitToday">0</div><div class="l">Hari Ini</div></div>
+            <div class="visit-item"><div class="n" id="visitTotal">0</div><div class="l">Total Kunjungan</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="tahunSekarang"></span> Pemerintah Desa Bantik. Dikelola melalui <a href="#operator">Panel Operator</a>.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PANEL OPERATOR
+     ============================================================ -->
+<div id="operatorPanel">
+
+  <!-- LOGIN -->
+  <div class="op-login-wrap" id="opLoginWrap">
+    <div class="op-login-card">
+      <span class="eyebrow">Panel Operator</span>
+      <h2>Masuk untuk Kelola Website</h2>
+      <p>Silakan login untuk mengatur foto, berita, potensi desa, dan konten lainnya.</p>
+      <div class="login-error" id="loginError">Username atau password salah.</div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="opUsername">Username</label>
+          <input type="text" id="opUsername" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="opPassword">Password</label>
+          <input type="password" id="opPassword" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-solid-green" style="width:100%; justify-content:center;">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk
+        </button>
+      </form>
+      <div class="op-login-note">
+        <b>Catatan:</b> gunakan username dan password resmi yang telah diberikan kepada Anda sebagai operator.
+        Kredensial dapat diubah sendiri kapan pun melalui menu <b>Pengaturan → Keamanan Akun</b> setelah masuk.
+      </div>
+      <div style="margin-top:14px; text-align:center;">
+        <a href="#beranda" style="font-size:13px; color:var(--coklat-muda);"><i class="fa-solid fa-arrow-left"></i> Kembali ke website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="op-shell" id="opDashboard" style="display:none;">
+    <aside class="op-sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <span class="brand-name">Panel Operator</span>
+          <span class="brand-sub" id="opBrandSub">Desa Bantik</span>
+        </div>
+      </div>
+      <nav class="op-nav" id="opNav">
+        <button data-tab="ringkasan" class="active"><i class="fa-solid fa-gauge"></i> Ringkasan</button>
+        <button data-tab="slider"><i class="fa-solid fa-images"></i> Slider Beranda</button>
+        <button data-tab="statistik"><i class="fa-solid fa-chart-simple"></i> Statistik Penduduk</button>
+        <button data-tab="sambutan"><i class="fa-solid fa-user-tie"></i> Sambutan Kepala Desa</button>
+        <button data-tab="berita"><i class="fa-solid fa-newspaper"></i> Berita Desa</button>
+        <button data-tab="potensi"><i class="fa-solid fa-seedling"></i> Potensi &amp; Wisata</button>
+        <button data-tab="toko"><i class="fa-solid fa-basket-shopping"></i> Toko &amp; UMKM</button>
+        <button data-tab="galeri"><i class="fa-solid fa-camera"></i> Galeri Foto</button>
+        <button data-tab="kontak"><i class="fa-solid fa-address-card"></i> Kontak &amp; Sosmed</button>
+        <button data-tab="pengaturan"><i class="fa-solid fa-gear"></i> Pengaturan Umum</button>
+      </nav>
+      <div class="op-sidebar-foot">
+        <a href="#beranda"><i class="fa-solid fa-eye"></i> Lihat Website</a>
+        <button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+      </div>
+    </aside>
+
+    <main class="op-main">
+
+      <!-- RINGKASAN -->
+      <div class="op-panel active" data-panel="ringkasan">
+        <div class="op-topbar">
+          <div><h1>Ringkasan</h1><p>Selamat datang kembali, kelola seluruh isi website di sini.</p></div>
+          <div class="op-badge"><i class="fa-solid fa-circle-check"></i> Tersimpan di peramban ini</div>
+        </div>
+        <div class="op-card">
+          <h3><i class="fa-solid fa-lightbulb"></i> Cara memakai panel ini</h3>
+          <p style="font-size:14px; color:var(--coklat-muda); line-height:1.8;">
+            1. Pilih menu di sisi kiri sesuai bagian yang ingin diubah (Slider, Berita, Potensi &amp; Wisata, Galeri, dll).<br>
+            2. Isi form, unggah foto dari perangkat Anda, lalu klik tombol <b>Simpan</b>.<br>
+            3. Perubahan akan langsung tampil di halaman depan website — klik <b>"Lihat Website"</b> untuk memeriksanya.<br>
+            4. Semua data (termasuk foto) tersimpan otomatis di peramban perangkat ini, jadi tetap ada meski halaman ditutup dan dibuka lagi.
+          </p>
+        </div>
+        <div class="op-card" style="border-left:4px solid var(--emas-padi);">
+          <h3><i class="fa-solid fa-triangle-exclamation"></i> Penting untuk diketahui</h3>
+          <p style="font-size:14px; color:var(--coklat-muda); line-height:1.8;">
+            File ini adalah satu halaman HTML tanpa server/database, sehingga data yang Anda simpan hanya tersimpan
+            <b>di peramban dan perangkat yang dipakai untuk login</b>. Artinya foto/berita yang ditambahkan di HP Anda
+            tidak otomatis muncul di perangkat pengunjung lain. Jika website ini nanti akan dipakai banyak orang secara
+            resmi (dengan foto yang sama untuk semua pengunjung), sebaiknya dipindahkan ke layanan hosting dengan
+            server/database sungguhan. Beri tahu saya kapan pun jika Anda ingin dibantu ke tahap tersebut.
+          </p>
+        </div>
+      </div>
+
+      <!-- SLIDER -->
+      <div class="op-panel" data-panel="slider">
+        <div class="op-topbar"><div><h1>Slider Beranda</h1><p>Atur foto besar yang berputar di halaman utama.</p></div></div>
+        <div class="op-card">
+          <h3><i class="fa-solid fa-plus"></i> Tambah Slide Baru</h3>
+          <form id="sliderForm">
+            <div class="op-image-upload">
+              <img class="op-image-preview" id="sliderPreview" src="">
+              <div style="flex:1;">
+                <input type="file" id="sliderFile" accept="image/*" required>
+                <p class="form-hint">Gunakan foto berukuran besar dan lanskap (contoh: 1600×900px) agar hasil maksimal.</p>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:14px;">
+              <label>Judul pada Slide</label>
+              <input type="text" id="sliderJudul" placeholder="Contoh: Panen Raya Desa Bantik" required>
+            </div>
+            <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Simpan Slide</button>
+          </form>
+        </div>
+        <div class="op-card">
+          <h3><i class="fa-solid fa-list"></i> Daftar Slide</h3>
+          <div class="op-list" id="sliderList"></div>
+        </div>
+      </div>
+
+      <!-- STATISTIK -->
+      <div class="op-panel" data-panel="statistik">
+        <div class="op-topbar"><div><h1>Statistik Penduduk</h1><p>Angka ini tampil pada kartu statistik di halaman depan.</p></div></div>
+        <div class="op-card">
+          <form id="statForm">
+            <div class="stat-edit-grid">
+              <div class="form-group"><label>Jumlah Penduduk</label><input type="number" id="statPenduduk" min="0"></div>
+              <div class="form-group"><label>Jumlah Kepala Keluarga</label><input type="number" id="statKK" min="0"></div>
+              <div class="form-group"><label>Laki-laki</label><input type="number" id="statLaki" min="0"></div>
+              <div class="form-group"><label>Perempuan</label><input type="number" id="statPerempuan" min="0"></div>
+            </div>
+            <button type="submit" class="btn btn-solid-green" style="margin-top:6px;"><i class="fa-solid fa-floppy-disk"></i> Simpan Statistik</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- SAMBUTAN -->
+      <div class="op-panel" data-panel="sambutan">
+        <div class="op-topbar"><div><h1>Sambutan Kepala Desa</h1><p>Foto dan teks sambutan yang tampil di halaman depan.</p></div></div>
+        <div class="op-card">
+          <form id="sambutanForm">
+            <div class="op-image-upload">
+              <img class="op-image-preview" id="sambutanPreview" src="">
+              <div style="flex:1;">
+                <input type="file" id="sambutanFile" accept="image/*">
+                <p class="form-hint">Foto Kepala Desa, disarankan potret (contoh: 800×1000px).</p>
+              </div>
+            </div>
+            <div class="form-row" style="margin-top:14px;">
+              <div class="form-group"><label>Nama Kepala Desa</label><input type="text" id="sambutanNamaInput"></div>
+              <div class="form-group"><label>Jabatan</label><input type="text" id="sambutanJabatanInput" placeholder="Kepala Desa ..."></div>
+            </div>
+            <div class="form-group"><label>Teks Sambutan</label><textarea id="sambutanTeksInput"></textarea></div>
+            <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Simpan Sambutan</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- BERITA -->
+      <div class="op-panel" data-panel="berita">
+        <div class="op-topbar"><div><h1>Berita Desa</h1><p>Kelola artikel berita yang tampil di halaman depan.</p></div></div>
+        <div class="op-card">
+          <h3><i class="fa-solid fa-plus"></i> <span id="beritaFormTitle">Tambah Berita</span></h3>
+          <form id="beritaForm">
+            <input type="hidden" id="beritaEditId">
+            <div class="op-image-upload">
+              <img class="op-image-preview" id="beritaPreview" src="">
+              <div style="flex:1;"><input type="file" id="beritaFile" accept="image/*"><p class="form-hint">Foto sampul berita.</p></div>
+            </div>
+            <div class="form-row" style="margin-top:14px;">
+              <div class="form-group"><label>Judul Berita</label><input type="text" id="beritaJudul" required></div>
+              <div class="form-group"><label>Tanggal</label><input type="date" id="beritaTanggal" required></div>
+            </div>
+            <div class="form-group"><label>Ringkasan / Isi Singkat</label><textarea id="beritaIsi" required></textarea></div>
+            <div style="display:flex; gap:10px;">
+              <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Simpan Berita</button>
+              <button type="button" class="btn btn-ghost" id="beritaCancelEdit" style="display:none;">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="op-card"><h3><i class="fa-solid fa-list"></i> Daftar Berita</h3><div class="op-list" id="beritaList"></div></div>
+      </div>
+
+      <!-- POTENSI -->
+      <div class="op-panel" data-panel="potensi">
+        <div class="op-topbar"><div><h1>Potensi &amp; Wisata</h1><p>Kelola potensi ekonomi, produk unggulan, dan destinasi wisata desa.</p></div></div>
+        <div class="op-card">
+          <h3><i class="fa-solid fa-plus"></i> <span id="potensiFormTitle">Tambah Potensi/Wisata</span></h3>
+          <form id="potensiForm">
+            <input type="hidden" id="potensiEditId">
+            <div class="op-image-upload">
+              <img class="op-image-preview" id="potensiPreview" src="">
+              <div style="flex:1;"><input type="file" id="potensiFile" accept="image/*"><p class="form-hint">Foto potensi/wisata.</p></div>
+            </div>
+            <div class="form-row" style="margin-top:14px;">
+              <div class="form-group"><label>Judul</label><input type="text" id="potensiJudul" required></div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="potensiKategori">
+                  <option value="Wisata">Wisata</option>
+                  <option value="Ekonomi">Ekonomi / UMKM</option>
+                  <option value="Pertanian">Pertanian</option>
+                  <option value="Kerajinan">Kerajinan</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Deskripsi</label><textarea id="potensiDeskripsi" required></textarea></div>
+            <div style="display:flex; gap:10px;">
+              <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+              <button type="button" class="btn btn-ghost" id="potensiCancelEdit" style="display:none;">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="op-card"><h3><i class="fa-solid fa-list"></i> Daftar Potensi &amp; Wisata</h3><div class="op-list" id="potensiList"></div></div>
+      </div>
+
+      <!-- TOKO / UMKM -->
+      <div class="op-panel" data-panel="toko">
+        <div class="op-topbar"><div><h1>Toko Bahan Pangan &amp; UMKM</h1><p>Kelola produk yang dijual melalui Toko Desa. Pesanan pembeli akan masuk sebagai pesan WhatsApp ke nomor pada menu Kontak &amp; Sosmed.</p></div></div>
+        <div class="op-card">
+          <h3><i class="fa-solid fa-plus"></i> <span id="tokoFormTitle">Tambah Produk</span></h3>
+          <form id="tokoForm">
+            <input type="hidden" id="tokoEditId">
+            <div class="op-image-upload">
+              <img class="op-image-preview" id="tokoPreview" src="">
+              <div style="flex:1;"><input type="file" id="tokoFile" accept="image/*"><p class="form-hint">Foto produk, disarankan bentuk persegi dan jelas.</p></div>
+            </div>
+            <div class="form-row" style="margin-top:14px;">
+              <div class="form-group"><label>Nama Produk</label><input type="text" id="tokoNama" placeholder="Contoh: Beras Lokal Bantik" required></div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="tokoKategori">
+                  <option value="Hasil Tani">Hasil Tani</option>
+                  <option value="Hasil Ternak">Hasil Ternak</option>
+                  <option value="Olahan UMKM">Olahan UMKM</option>
+                  <option value="Kerajinan Tangan">Kerajinan Tangan</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Harga (Rp)</label><input type="number" id="tokoHarga" min="0" placeholder="Contoh: 15000" required></div>
+              <div class="form-group"><label>Satuan</label><input type="text" id="tokoSatuan" placeholder="Contoh: kg, liter, ikat, pcs" required></div>
+            </div>
+            <div class="form-group"><label>Status Stok</label>
+              <select id="tokoStok">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Terbatas">Stok Terbatas</option>
+                <option value="Habis">Stok Habis</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Deskripsi Produk</label><textarea id="tokoDeskripsi" placeholder="Ceritakan asal produk, kesegaran, atau keunikannya." required></textarea></div>
+            <div style="display:flex; gap:10px;">
+              <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Simpan Produk</button>
+              <button type="button" class="btn btn-ghost" id="tokoCancelEdit" style="display:none;">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="op-card"><h3><i class="fa-solid fa-list"></i> Daftar Produk</h3><div class="op-list" id="tokoList"></div></div>
+      </div>
+
+      <!-- GALERI -->
+      <div class="op-panel" data-panel="galeri">
+        <div class="op-topbar"><div><h1>Galeri Foto</h1><p>Tambahkan foto-foto kegiatan desa ke galeri.</p></div></div>
+        <div class="op-card">
+          <h3><i class="fa-solid fa-plus"></i> Tambah Foto</h3>
+          <form id="galeriForm">
+            <div class="op-image-upload">
+              <img class="op-image-preview" id="galeriPreview" src="">
+              <div style="flex:1;"><input type="file" id="galeriFile" accept="image/*" required><p class="form-hint">Bisa unggah beberapa kali untuk menambah beberapa foto.</p></div>
+            </div>
+            <div class="form-group" style="margin-top:14px;"><label>Keterangan Foto</label><input type="text" id="galeriKeterangan" placeholder="Contoh: Kegiatan Gotong Royong, Juli 2026" required></div>
+            <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Tambah ke Galeri</button>
+          </form>
+        </div>
+        <div class="op-card"><h3><i class="fa-solid fa-images"></i> Semua Foto</h3><div class="op-list" id="galeriList"></div></div>
+      </div>
+
+      <!-- KONTAK -->
+      <div class="op-panel" data-panel="kontak">
+        <div class="op-topbar"><div><h1>Kontak &amp; Media Sosial</h1><p>Informasi ini tampil di bagian bawah website.</p></div></div>
+        <div class="op-card">
+          <form id="kontakForm">
+            <div class="form-group"><label>Alamat Kantor Desa</label><input type="text" id="kontakAlamatInput"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Nomor Telepon</label><input type="text" id="kontakTelpInput"></div>
+              <div class="form-group"><label>Email</label><input type="email" id="kontakEmailInput"></div>
+            </div>
+            <div class="form-group"><label>Jam Pelayanan</label><input type="text" id="kontakJamInput"></div>
+            <div class="form-group"><label>Tautan Google Maps (opsional)</label><input type="text" id="kontakMapsInput" placeholder="Tempel tautan embed Google Maps di sini"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Link Facebook</label><input type="text" id="sosmedFacebook" placeholder="https://facebook.com/..."></div>
+              <div class="form-group"><label>Link Instagram</label><input type="text" id="sosmedInstagram" placeholder="https://instagram.com/..."></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Link YouTube</label><input type="text" id="sosmedYoutube" placeholder="https://youtube.com/..."></div>
+              <div class="form-group"><label>Link WhatsApp</label><input type="text" id="sosmedWhatsapp" placeholder="https://wa.me/62..."></div>
+            </div>
+            <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Simpan Kontak</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PENGATURAN -->
+      <div class="op-panel" data-panel="pengaturan">
+        <div class="op-topbar"><div><h1>Pengaturan Umum</h1><p>Nama desa, logo, dan identitas website.</p></div></div>
+        <div class="op-card">
+          <form id="settingForm">
+            <div class="op-image-upload">
+              <img class="op-image-preview" id="logoPreview" src="" style="border-radius:50%;">
+              <div style="flex:1;"><input type="file" id="logoFile" accept="image/*"><p class="form-hint">Logo desa, disarankan bentuk persegi.</p></div>
+            </div>
+            <div class="form-row" style="margin-top:14px;">
+              <div class="form-group"><label>Nama Desa</label><input type="text" id="settingNamaDesa"></div>
+              <div class="form-group"><label>Kecamatan / Kabupaten</label><input type="text" id="settingSubDesa"></div>
+            </div>
+            <div class="form-group"><label>Judul Hero (Beranda)</label><input type="text" id="settingHeroTitle"></div>
+            <div class="form-group"><label>Deskripsi Hero (Beranda)</label><textarea id="settingHeroDesc"></textarea></div>
+            <div class="form-group"><label>Deskripsi Singkat Profil</label><textarea id="settingProfilDesc"></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label>Teks Visi</label><textarea id="settingVisi"></textarea></div>
+              <div class="form-group"><label>Teks Misi</label><textarea id="settingMisi"></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan</button>
+          </form>
+        </div>
+        <div class="op-card" style="border-left:4px solid var(--hijau-sawah);">
+          <h3><i class="fa-solid fa-shield-halved"></i> Keamanan Akun</h3>
+          <p style="font-size:14px; color:var(--coklat-muda); margin-bottom:16px;">Ubah username dan password login Panel Operator secara berkala agar website tetap aman.</p>
+          <form id="securityForm">
+            <div class="form-group"><label>Password Saat Ini</label><input type="password" id="secOldPass" autocomplete="current-password" required></div>
+            <div class="form-row">
+              <div class="form-group"><label>Username Baru</label><input type="text" id="secNewUser" autocomplete="username" required></div>
+              <div class="form-group"><label>Password Baru</label><input type="password" id="secNewPass" autocomplete="new-password" minlength="6" required></div>
+            </div>
+            <div class="form-group"><label>Ulangi Password Baru</label><input type="password" id="secNewPass2" autocomplete="new-password" minlength="6" required></div>
+            <div class="login-error" id="secError">Password saat ini salah, atau konfirmasi password baru tidak cocok.</div>
+            <button type="submit" class="btn btn-solid-green"><i class="fa-solid fa-key"></i> Simpan Kredensial</button>
+          </form>
+        </div>
+        <div class="op-card" style="border-left:4px solid var(--merah);">
+          <h3><i class="fa-solid fa-rotate-left"></i> Reset Data</h3>
+          <p style="font-size:14px; color:var(--coklat-muda); margin-bottom:14px;">Mengembalikan seluruh isi website (termasuk daftar produk Toko Desa dan username/password login) ke data awal. Tindakan ini tidak dapat dibatalkan.</p>
+          <button type="button" class="btn btn-danger" id="resetDataBtn"><i class="fa-solid fa-trash"></i> Reset Semua Data</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- LIGHTBOX GALERI -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+  <div>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+</div>
+
+<!-- KERANJANG BELANJA TOKO DESA -->
+<button class="cart-fab" id="cartFab" aria-label="Buka keranjang belanja" style="display:none;">
+  <i class="fa-solid fa-basket-shopping"></i>
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3><i class="fa-solid fa-basket-shopping"></i> Keranjang Belanja</h3>
+    <button class="cart-close" id="cartCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cart-total-row"><span>Total Belanja</span><span id="cartTotal">Rp0</span></div>
+    <div class="form-group"><label>Nama Pemesan</label><input type="text" id="cartNama" placeholder="Nama lengkap"></div>
+    <div class="form-group"><label>Nomor WhatsApp Anda</label><input type="text" id="cartWa" placeholder="08xxxxxxxxxx"></div>
+    <div class="form-group"><label>Alamat / Catatan Pengiriman</label><textarea id="cartCatatan" placeholder="Alamat pengambilan/pengantaran, waktu yang diinginkan, dll." style="min-height:60px;"></textarea></div>
+    <button type="button" class="btn btn-solid-green" id="cartCheckoutBtn" style="width:100%; justify-content:center;">
+      <i class="fa-brands fa-whatsapp"></i> Pesan via WhatsApp
+    </button>
+    <p class="form-hint" style="text-align:center; margin-top:10px;">Pesanan dikirim sebagai pesan WhatsApp ke Toko Desa Bantik. Pembayaran &amp; pengiriman disepakati langsung dengan penjual.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg">Tersimpan</span></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   PENYIMPANAN DATA
+   Semua data disimpan di localStorage peramban ini.
+   Jika localStorage tidak tersedia (misalnya pratinjau tertentu),
+   data tetap berjalan sementara di memori selama halaman dibuka.
+   ============================================================ */
+var STORAGE_KEY = "desaWebsiteData_v1";
+
+// Placeholder gambar (SVG data-uri) dipakai jika belum ada foto diunggah
+function placeholderImg(label, bg, fg){
+  bg = bg || "#5C7A45"; fg = fg || "#F5F3E7";
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">'+
+    '<rect width="100%" height="100%" fill="'+bg+'"/>'+
+    '<text x="50%" y="50%" font-family="sans-serif" font-size="34" fill="'+fg+'" text-anchor="middle" dominant-baseline="middle">'+label+'</text>'+
+    '</svg>';
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+var PH_HERO = placeholderImg("Foto Desa Bantik (belum diunggah)", "#24402B", "#EDE9D8");
+var PH_CARD = placeholderImg("Belum ada foto", "#5C7A45", "#F5F3E7");
+var PH_LOGO = placeholderImg("LOGO", "#B8862E", "#FFFEFB");
+var PH_PERSON = placeholderImg("Foto Kepala Desa", "#6B5D4C", "#F5F3E7");
+var PH_PRODUCT = placeholderImg("Foto Produk", "#B8862E", "#FFFEFB");
+
+function defaultState(){
+  return {
+    akun:{ username:"Haris", password:"Harismil" },
+    pengaturan:{
+      namaDesa:"Desa Bantik",
+      subDesa:"Kecamatan Bolaang Timur · Kabupaten Bolaang Mongondow (Bolmong)",
+      logo:"",
+      heroTitle:"Selamat Datang di Desa Bantik",
+      heroDesc:"Website resmi Desa Bantik, Kecamatan Bolaang Timur, Kabupaten Bolaang Mongondow — menyajikan informasi pemerintahan, kependudukan, potensi desa, serta layanan Toko Bahan Pangan &amp; UMKM secara terbuka untuk seluruh warga.",
+      profilDesc:"Arah pembangunan Desa Bantik disusun untuk mewujudkan masyarakat yang mandiri, sejahtera, dan berbudaya, dengan pertanian dan usaha mikro warga sebagai tulang punggung perekonomian desa.",
+      visi:"Terwujudnya Desa Bantik yang mandiri, maju, dan berdaya saing, dengan pertanian dan UMKM yang kuat, berlandaskan gotong royong.",
+      misi:"Meningkatkan tata kelola pemerintahan yang transparan, mengembangkan potensi ekonomi warga melalui pertanian dan UMKM, memperluas akses pasar bagi produk desa, serta memperkuat pelayanan publik berbasis digital."
+    },
+    statistik:{ penduduk:0, kk:0, laki:0, perempuan:0 },
+    sambutan:{
+      foto:"", nama:"Nama Kepala Desa", jabatan:"Kepala Desa Bantik",
+      teks:"Website ini kami hadirkan sebagai wujud keterbukaan informasi dan pelayanan publik yang lebih dekat dengan warga Desa Bantik. Melalui Toko Bahan Pangan &amp; UMKM Desa, kami juga membuka jalan bagi hasil pertanian dan produk warga untuk dikenal dan dibeli lebih banyak orang. Semoga bermanfaat bagi kita semua."
+    },
+    kontak:{
+      alamat:"Kantor Desa Bantik, Kecamatan Bolaang Timur, Kabupaten Bolaang Mongondow, Sulawesi Utara 95754",
+      telp:"0812-0000-0000",
+      email:"desabantik@bolmongkab.go.id", jam:"Senin–Jumat, 08.00–15.00 WITA", mapsEmbed:"",
+      facebook:"", instagram:"", youtube:"", whatsapp:"6281200000000"
+    },
+    slider:[
+      { id:"s1", judul:"Selamat Datang di Desa Bantik, Bolaang Timur", foto:"" },
+      { id:"s2", judul:"Bersama Membangun Desa Bantik yang Mandiri", foto:"" },
+      { id:"s3", judul:"Belanja Hasil Bumi Warga di Toko Desa", foto:"" }
+    ],
+    berita:[
+      { id:"b1", judul:"Musyawarah Desa Bantik Susun Rencana Pembangunan 2026", tanggal:"2026-01-15", isi:"Pemerintah Desa Bantik bersama warga menggelar musyawarah desa untuk membahas rencana pembangunan dan penggunaan anggaran desa tahun 2026, termasuk dukungan bagi kelompok tani dan pelaku UMKM.", foto:"" },
+      { id:"b2", judul:"Peluncuran Toko Bahan Pangan & UMKM Desa Bantik", tanggal:"2026-02-10", isi:"Desa Bantik resmi meluncurkan layanan Toko Bahan Pangan &amp; UMKM secara daring melalui website desa, agar hasil tani dan produk olahan warga lebih mudah dijangkau pembeli dari luar desa.", foto:"" }
+    ],
+    potensi:[
+      { id:"p1", judul:"Sawah dan Ladang Jagung Warga", kategori:"Pertanian", deskripsi:"Sebagian besar warga Desa Bantik menggantungkan mata pencaharian pada padi, jagung, dan kelapa yang menjadi hasil bumi unggulan desa.", foto:"" },
+      { id:"p2", judul:"Kelompok UMKM Olahan Hasil Bumi", kategori:"Ekonomi", deskripsi:"Kelompok ibu-ibu PKK dan UMKM desa mengolah hasil tani menjadi keripik, abon, dan gula aren yang kini dapat dipesan melalui Toko Desa.", foto:"" },
+      { id:"p3", judul:"Kerajinan Anyaman Bambu & Pandan", kategori:"Kerajinan", deskripsi:"Warga Desa Bantik memiliki keterampilan menganyam bambu dan daun pandan menjadi peralatan rumah tangga dan kerajinan bernilai jual.", foto:"" }
+    ],
+    toko:[
+      { id:"t1", nama:"Beras Lokal Bantik", kategori:"Hasil Tani", harga:15000, satuan:"kg", stok:"Tersedia", deskripsi:"Beras hasil panen sawah warga Desa Bantik, digiling segar tanpa pemutih tambahan.", foto:"" },
+      { id:"t2", nama:"Jagung Manis Segar", kategori:"Hasil Tani", harga:8000, satuan:"kg", stok:"Tersedia", deskripsi:"Jagung manis hasil ladang desa, dipanen langsung sesuai pesanan agar tetap segar.", foto:"" },
+      { id:"t3", nama:"Kelapa Bulat Pilihan", kategori:"Hasil Tani", harga:5000, satuan:"butir", stok:"Tersedia", deskripsi:"Kelapa tua pilihan dari pekarangan warga, cocok untuk santan maupun kopra.", foto:"" },
+      { id:"t4", nama:"Gula Aren Cetak", kategori:"Olahan UMKM", harga:25000, satuan:"kg", stok:"Terbatas", deskripsi:"Gula aren asli olahan UMKM desa, dimasak tradisional tanpa bahan pengawet.", foto:"" },
+      { id:"t5", nama:"Keripik Pisang Renyah", kategori:"Olahan UMKM", harga:12000, satuan:"bungkus", stok:"Tersedia", deskripsi:"Keripik pisang produksi UMKM ibu-ibu Desa Bantik, digoreng renyah dengan pilihan rasa manis dan gurih.", foto:"" },
+      { id:"t6", nama:"Telur Ayam Kampung", kategori:"Hasil Ternak", harga:3000, satuan:"butir", stok:"Tersedia", deskripsi:"Telur ayam kampung dari peternak warga desa, segar dan dijual harian.", foto:"" },
+      { id:"t7", nama:"Anyaman Bambu Serba Guna", kategori:"Kerajinan Tangan", harga:35000, satuan:"pcs", stok:"Terbatas", deskripsi:"Kerajinan anyaman bambu buatan tangan warga, dapat digunakan sebagai wadah atau hiasan rumah.", foto:"" },
+      { id:"t8", nama:"Abon Ikan Cakalang", kategori:"Olahan UMKM", harga:30000, satuan:"toples", stok:"Tersedia", deskripsi:"Abon ikan olahan UMKM desa dengan bumbu khas, cocok sebagai lauk praktis sehari-hari.", foto:"" }
+    ],
+    galeri:[]
+  };
+}
+
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ return JSON.parse(raw); }
+  }catch(e){ console.warn("localStorage tidak tersedia, data berjalan sementara di memori."); }
+  return defaultState();
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn("Gagal menyimpan ke localStorage:", e); }
+}
+var state = loadState();
+
+function uid(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+/* ============================================================
+   RENDER — SITUS PUBLIK
+   ============================================================ */
+function esc(str){
+  var d = document.createElement("div"); d.textContent = str == null ? "" : str; return d.innerHTML;
+}
+function fmtTanggal(iso){
+  if(!iso) return "";
+  var bulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  var d = new Date(iso+"T00:00:00");
+  if(isNaN(d)) return iso;
+  return d.getDate()+" "+bulan[d.getMonth()]+" "+d.getFullYear();
+}
+
+function renderIdentitas(){
+  var p = state.pengaturan;
+  document.getElementById("brandName").textContent = p.namaDesa;
+  document.getElementById("brandSub").textContent = p.subDesa;
+  document.getElementById("footBrandName").textContent = p.namaDesa;
+  document.getElementById("footBrandSub").textContent = p.subDesa;
+  var opBrandSub = document.getElementById("opBrandSub");
+  if(opBrandSub) opBrandSub.textContent = p.namaDesa;
+  document.title = "Website Resmi " + p.namaDesa;
+  var logo = p.logo || PH_LOGO;
+  document.getElementById("logoImg").src = logo;
+  document.getElementById("logoImgFooter").src = logo;
+  document.getElementById("heroTitle").textContent = p.heroTitle;
+  document.getElementById("heroSubtitle").textContent = p.heroDesc;
+  document.getElementById("profilDesc").textContent = p.profilDesc;
+  document.getElementById("visiText").textContent = p.visi;
+  document.getElementById("misiText").textContent = p.misi;
+}
+
+var heroIndex = 0, heroTimer = null;
+function renderHero(){
+  var wrap = document.getElementById("heroSlides");
+  var dots = document.getElementById("heroDots");
+  wrap.innerHTML = ""; dots.innerHTML = "";
+  var slides = state.slider.length ? state.slider : [{id:"default", judul:"", foto:""}];
+  slides.forEach(function(s, i){
+    var div = document.createElement("div");
+    div.className = "hero-slide" + (i===0 ? " active" : "");
+    div.style.backgroundImage = "url('" + (s.foto || PH_HERO) + "')";
+    wrap.appendChild(div);
+    var dot = document.createElement("button");
+    dot.className = "hero-dot" + (i===0 ? " active" : "");
+    dot.setAttribute("aria-label", "Slide " + (i+1));
+    dot.addEventListener("click", function(){ goHero(i); });
+    dots.appendChild(dot);
+  });
+  heroIndex = 0;
+  clearInterval(heroTimer);
+  if(slides.length > 1){
+    heroTimer = setInterval(function(){ goHero((heroIndex+1) % slides.length); }, 5500);
+  }
+}
+function goHero(i){
+  var slideEls = document.querySelectorAll("#heroSlides .hero-slide");
+  var dotEls = document.querySelectorAll("#heroDots .hero-dot");
+  if(!slideEls.length) return;
+  slideEls[heroIndex] && slideEls[heroIndex].classList.remove("active");
+  dotEls[heroIndex] && dotEls[heroIndex].classList.remove("active");
+  heroIndex = i;
+  slideEls[heroIndex] && slideEls[heroIndex].classList.add("active");
+  dotEls[heroIndex] && dotEls[heroIndex].classList.add("active");
+}
+
+function renderStats(){
+  var s = state.statistik;
+  var items = [
+    { icon:"fa-people-group", n:s.penduduk, l:"Total Penduduk" },
+    { icon:"fa-house", n:s.kk, l:"Kepala Keluarga" },
+    { icon:"fa-person", n:s.laki, l:"Laki-laki" },
+    { icon:"fa-person-dress", n:s.perempuan, l:"Perempuan" }
+  ];
+  document.getElementById("statsContainer").innerHTML = items.map(function(it){
+    return '<div class="stat-card"><div class="stat-icon"><i class="fa-solid '+it.icon+'"></i></div>'+
+      '<div class="stat-number">'+ (Number(it.n)||0).toLocaleString("id-ID") +'</div>'+
+      '<div class="stat-label">'+ esc(it.l) +'</div></div>';
+  }).join("");
+}
+
+function renderSambutan(){
+  var s = state.sambutan;
+  document.getElementById("sambutanPhoto").src = s.foto || PH_PERSON;
+  document.getElementById("sambutanQuote").textContent = s.teks;
+  document.getElementById("sambutanName").textContent = s.nama;
+  document.querySelector(".sambutan-role").textContent = s.jabatan;
+}
+
+function renderBerita(){
+  var grid = document.getElementById("beritaGrid");
+  if(!state.berita.length){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-newspaper"></i>Belum ada berita. Tambahkan melalui Panel Operator.</div>';
+    return;
+  }
+  var items = state.berita.slice().sort(function(a,b){ return (b.tanggal||"").localeCompare(a.tanggal||""); });
+  grid.innerHTML = items.map(function(b){
+    return '<article class="card"><div class="card-img"><img src="'+(b.foto||PH_CARD)+'" alt="'+esc(b.judul)+'"></div>'+
+      '<div class="card-body"><span class="card-tag">Berita Desa</span><h3>'+esc(b.judul)+'</h3>'+
+      '<p>'+esc(b.isi)+'</p><div class="card-meta"><i class="fa-regular fa-calendar"></i>'+fmtTanggal(b.tanggal)+'</div></div></article>';
+  }).join("");
+}
+
+function renderPotensi(){
+  var grid = document.getElementById("potensiGrid");
+  if(!state.potensi.length){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-seedling"></i>Belum ada data potensi/wisata. Tambahkan melalui Panel Operator.</div>';
+    return;
+  }
+  grid.innerHTML = state.potensi.map(function(p){
+    return '<article class="card"><div class="card-img"><img src="'+(p.foto||PH_CARD)+'" alt="'+esc(p.judul)+'"></div>'+
+      '<div class="card-body"><span class="card-tag">'+esc(p.kategori)+'</span><h3>'+esc(p.judul)+'</h3>'+
+      '<p>'+esc(p.deskripsi)+'</p></div></article>';
+  }).join("");
+}
+
+function renderGaleri(){
+  var grid = document.getElementById("galeriGrid");
+  if(!state.galeri.length){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-camera"></i>Belum ada foto galeri. Tambahkan melalui Panel Operator.</div>';
+    return;
+  }
+  grid.innerHTML = state.galeri.map(function(g){
+    return '<div class="gallery-item" data-src="'+g.foto+'" data-cap="'+esc(g.keterangan)+'">'+
+      '<img src="'+g.foto+'" alt="'+esc(g.keterangan)+'"><div class="gallery-cap">'+esc(g.keterangan)+'</div></div>';
+  }).join("");
+  document.querySelectorAll(".gallery-item").forEach(function(el){
+    el.addEventListener("click", function(){
+      document.getElementById("lightboxImg").src = el.getAttribute("data-src");
+      document.getElementById("lightboxCap").textContent = el.getAttribute("data-cap");
+      document.getElementById("lightbox").classList.add("show");
+    });
+  });
+}
+
+function renderKontak(){
+  var k = state.kontak;
+  document.getElementById("kAlamat").textContent = k.alamat;
+  document.getElementById("kTelp").textContent = k.telp;
+  document.getElementById("kEmail").textContent = k.email;
+  document.getElementById("kJam").textContent = k.jam;
+  if(k.mapsEmbed){ document.getElementById("mapFrame").src = k.mapsEmbed; }
+  var sos = [];
+  if(k.facebook) sos.push(['fa-brands fa-facebook-f', k.facebook]);
+  if(k.instagram) sos.push(['fa-brands fa-instagram', k.instagram]);
+  if(k.youtube) sos.push(['fa-brands fa-youtube', k.youtube]);
+  if(k.whatsapp) sos.push(['fa-brands fa-whatsapp', k.whatsapp]);
+  document.getElementById("sosmedRow").innerHTML = sos.map(function(s){
+    return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener"><i class="'+s[0]+'"></i></a>';
+  }).join("") || '<span style="font-size:12.5px;color:var(--coklat-muda);">Tautan media sosial belum diatur.</span>';
+}
+
+/* ============================================================
+   TOKO BAHAN PANGAN & UMKM — tampilan publik + keranjang belanja
+   ============================================================ */
+function rupiah(n){ return "Rp" + (Number(n)||0).toLocaleString("id-ID"); }
+
+function renderToko(){
+  var grid = document.getElementById("tokoGrid");
+  if(!grid) return;
+  var q = (document.getElementById("tokoSearch").value || "").trim().toLowerCase();
+  var kat = document.getElementById("tokoFilterKategori").value;
+  var items = state.toko.filter(function(t){
+    var matchQ = !q || t.nama.toLowerCase().indexOf(q) !== -1 || (t.deskripsi||"").toLowerCase().indexOf(q) !== -1;
+    var matchKat = !kat || t.kategori === kat;
+    return matchQ && matchKat;
+  });
+  if(!items.length){
+    grid.innerHTML = '<div class="empty-state toko-empty"><i class="fa-solid fa-basket-shopping"></i>Belum ada produk yang cocok. Tambahkan produk melalui Panel Operator.</div>';
+    return;
+  }
+  grid.innerHTML = items.map(function(t){
+    var habis = t.stok === "Habis";
+    return '<article class="product-card" data-id="'+t.id+'">'+
+      '<div class="product-img"><img src="'+(t.foto||PH_PRODUCT)+'" alt="'+esc(t.nama)+'">'+
+        '<span class="product-stok'+(habis?' habis':'')+'">'+esc(t.stok||"Tersedia")+'</span></div>'+
+      '<div class="product-body">'+
+        '<span class="product-kategori">'+esc(t.kategori)+'</span>'+
+        '<h3>'+esc(t.nama)+'</h3>'+
+        '<p class="product-desc">'+esc(t.deskripsi)+'</p>'+
+        '<div class="product-foot">'+
+          '<span class="price-tag"><span class="lubang"></span>'+rupiah(t.harga)+' <small>/'+esc(t.satuan)+'</small></span>'+
+          '<div class="qty-stepper" data-id="'+t.id+'">'+
+            '<button type="button" class="qty-minus">−</button><span class="qty-val">1</span><button type="button" class="qty-plus">+</button>'+
+          '</div>'+
+        '</div>'+
+        '<button type="button" class="btn btn-cart '+(habis?'btn-ghost':'btn-solid-green')+'" data-id="'+t.id+'" '+(habis?'disabled':'')+'>'+
+          '<i class="fa-solid fa-cart-plus"></i> '+(habis?'Stok Habis':'Tambah ke Keranjang')+'</button>'+
+      '</div></article>';
+  }).join("");
+
+  grid.querySelectorAll(".qty-stepper").forEach(function(stepper){
+    var valEl = stepper.querySelector(".qty-val");
+    stepper.querySelector(".qty-minus").addEventListener("click", function(){
+      var v = Math.max(1, (parseInt(valEl.textContent,10)||1) - 1); valEl.textContent = v;
+    });
+    stepper.querySelector(".qty-plus").addEventListener("click", function(){
+      var v = (parseInt(valEl.textContent,10)||1) + 1; valEl.textContent = v;
+    });
+  });
+  grid.querySelectorAll(".btn-cart").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-id");
+      var card = btn.closest(".product-card");
+      var qty = parseInt(card.querySelector(".qty-val").textContent,10) || 1;
+      addToCart(id, qty);
+    });
+  });
+}
+document.getElementById("tokoSearch").addEventListener("input", renderToko);
+document.getElementById("tokoFilterKategori").addEventListener("change", renderToko);
+
+/* ---------- Keranjang belanja (berjalan selama halaman dibuka) ---------- */
+var cart = [];
+function addToCart(id, qty){
+  var produk = state.toko.find(function(t){ return t.id === id; });
+  if(!produk || produk.stok === "Habis") return;
+  var existing = cart.find(function(c){ return c.id === id; });
+  if(existing){ existing.qty += qty; } else { cart.push({ id:id, qty:qty }); }
+  renderCartUI();
+  showToast(produk.nama + " ditambahkan ke keranjang");
+  document.getElementById("cartFab").style.display = "flex";
+}
+function cartTotalItems(){ return cart.reduce(function(s,c){ return s + c.qty; }, 0); }
+function cartTotalHarga(){
+  return cart.reduce(function(s,c){
+    var p = state.toko.find(function(t){ return t.id === c.id; });
+    return s + (p ? p.harga * c.qty : 0);
+  }, 0);
+}
+function renderCartUI(){
+  var count = cartTotalItems();
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartFab").style.display = count > 0 ? "flex" : "none";
+  var body = document.getElementById("cartBody");
+  var foot = document.getElementById("cartFoot");
+  if(!cart.length){
+    body.innerHTML = '<div class="cart-empty"><i class="fa-solid fa-basket-shopping"></i>Keranjang masih kosong.<br>Pilih produk pada Toko Desa untuk mulai berbelanja.</div>';
+    foot.style.display = "none";
+    return;
+  }
+  foot.style.display = "block";
+  body.innerHTML = cart.map(function(c){
+    var p = state.toko.find(function(t){ return t.id === c.id; });
+    if(!p) return "";
+    return '<div class="cart-item" data-id="'+c.id+'">'+
+      '<img src="'+(p.foto||PH_PRODUCT)+'" alt="'+esc(p.nama)+'">'+
+      '<div class="cart-item-info"><b>'+esc(p.nama)+'</b><span>'+rupiah(p.harga)+' / '+esc(p.satuan)+'</span>'+
+        '<div class="qty-stepper" data-id="'+c.id+'" style="margin-top:8px;">'+
+          '<button type="button" class="qty-minus">−</button><span class="qty-val">'+c.qty+'</span><button type="button" class="qty-plus">+</button>'+
+        '</div></div>'+
+      '<button class="cart-item-remove" data-id="'+c.id+'" title="Hapus"><i class="fa-solid fa-trash"></i></button>'+
+    '</div>';
+  }).join("");
+  document.getElementById("cartTotal").textContent = rupiah(cartTotalHarga());
+
+  body.querySelectorAll(".cart-item .qty-stepper").forEach(function(stepper){
+    var id = stepper.getAttribute("data-id");
+    var valEl = stepper.querySelector(".qty-val");
+    stepper.querySelector(".qty-minus").addEventListener("click", function(){
+      var item = cart.find(function(c){ return c.id === id; });
+      if(!item) return;
+      item.qty = Math.max(1, item.qty - 1);
+      renderCartUI();
+    });
+    stepper.querySelector(".qty-plus").addEventListener("click", function(){
+      var item = cart.find(function(c){ return c.id === id; });
+      if(!item) return;
+      item.qty += 1;
+      renderCartUI();
+    });
+  });
+  body.querySelectorAll(".cart-item-remove").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-id");
+      cart = cart.filter(function(c){ return c.id !== id; });
+      renderCartUI();
+    });
+  });
+}
+function openCart(){
+  document.getElementById("cartOverlay").classList.add("show");
+  document.getElementById("cartDrawer").classList.add("show");
+}
+function closeCart(){
+  document.getElementById("cartOverlay").classList.remove("show");
+  document.getElementById("cartDrawer").classList.remove("show");
+}
+document.getElementById("cartFab").addEventListener("click", openCart);
+document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+document.getElementById("cartOverlay").addEventListener("click", closeCart);
+
+function waNumber(raw){
+  var digits = (raw||"").replace(/\D/g,"");
+  if(!digits) return "";
+  if(digits.charAt(0) === "0") digits = "62" + digits.slice(1);
+  return digits;
+}
+document.getElementById("cartCheckoutBtn").addEventListener("click", function(){
+  if(!cart.length) return;
+  var nama = document.getElementById("cartNama").value.trim();
+  var wa = document.getElementById("cartWa").value.trim();
+  var catatan = document.getElementById("cartCatatan").value.trim();
+  if(!nama || !wa){ showToast("Isi nama dan nomor WhatsApp Anda terlebih dahulu"); return; }
+  var toko = waNumber(state.kontak.whatsapp);
+  if(!toko){ showToast("Nomor WhatsApp Toko Desa belum diatur operator"); return; }
+  var lines = [];
+  lines.push("Halo " + state.pengaturan.namaDesa + ", saya ingin memesan produk dari Toko Bahan Pangan & UMKM:");
+  cart.forEach(function(c){
+    var p = state.toko.find(function(t){ return t.id === c.id; });
+    if(!p) return;
+    lines.push("• " + p.nama + " x" + c.qty + " " + p.satuan + " = " + rupiah(p.harga * c.qty));
+  });
+  lines.push("Total: " + rupiah(cartTotalHarga()));
+  lines.push("");
+  lines.push("Nama Pemesan: " + nama);
+  lines.push("No. WhatsApp: " + wa);
+  if(catatan) lines.push("Catatan/Alamat: " + catatan);
+  var url = "https://wa.me/" + toko + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+});
+
+function renderVisitCounter(){
+  try{
+    var todayKey = new Date().toISOString().slice(0,10);
+    var data = JSON.parse(localStorage.getItem("desaVisitCounter") || '{"total":0,"day":"","today":0}');
+    if(location.hash !== "#operator"){
+      data.total = (data.total||0) + 1;
+      if(data.day === todayKey){ data.today = (data.today||0) + 1; }
+      else { data.day = todayKey; data.today = 1; }
+      localStorage.setItem("desaVisitCounter", JSON.stringify(data));
+    }
+    document.getElementById("visitTotal").textContent = (data.total||0).toLocaleString("id-ID");
+    document.getElementById("visitToday").textContent = (data.today||0).toLocaleString("id-ID");
+  }catch(e){
+    document.getElementById("visitTotal").textContent = "-";
+    document.getElementById("visitToday").textContent = "-";
+  }
+}
+
+function renderPublic(){
+  renderIdentitas(); renderHero(); renderStats(); renderSambutan();
+  renderBerita(); renderPotensi(); renderToko(); renderGaleri(); renderKontak();
+  renderCartUI();
+}
+
+/* ============================================================
+   NAVBAR MOBILE
+   ============================================================ */
+document.getElementById("navToggle").addEventListener("click", function(){
+  document.getElementById("navLinks").classList.toggle("open");
+});
+document.querySelectorAll("#navLinks a").forEach(function(a){
+  a.addEventListener("click", function(){ document.getElementById("navLinks").classList.remove("open"); });
+});
+
+/* LIGHTBOX */
+document.getElementById("lightboxClose").addEventListener("click", function(){
+  document.getElementById("lightbox").classList.remove("show");
+});
+document.getElementById("lightbox").addEventListener("click", function(e){
+  if(e.target.id === "lightbox") this.classList.remove("show");
+});
+
+document.getElementById("tahunSekarang").textContent = new Date().getFullYear();
+
+/* ============================================================
+   ROUTING: WEBSITE PUBLIK  <->  PANEL OPERATOR
+   ============================================================ */
+function isLoggedIn(){
+  try{ return sessionStorage.getItem("desaOperatorLoggedIn") === "1"; }
+  catch(e){ return window.__opLoggedInMemory === true; }
+}
+function setLoggedIn(v){
+  try{ sessionStorage.setItem("desaOperatorLoggedIn", v ? "1" : "0"); }
+  catch(e){ window.__opLoggedInMemory = v; }
+}
+
+function routeHash(){
+  var publicSite = document.getElementById("publicSite");
+  var opPanel = document.getElementById("operatorPanel");
+  if(location.hash === "#operator"){
+    publicSite.style.display = "none";
+    opPanel.style.display = "block";
+    if(isLoggedIn()){ showDashboard(); } else { showLogin(); }
+  }else{
+    publicSite.style.display = "block";
+    opPanel.style.display = "none";
+  }
+}
+window.addEventListener("hashchange", routeHash);
+
+function showLogin(){
+  document.getElementById("opLoginWrap").style.display = "flex";
+  document.getElementById("opDashboard").style.display = "none";
+}
+function showDashboard(){
+  document.getElementById("opLoginWrap").style.display = "none";
+  document.getElementById("opDashboard").style.display = "grid";
+  renderAdminAll();
+}
+
+/* ---------- Login operator ----------
+   Catatan teknis: karena file ini berjalan sepenuhnya di peramban tanpa
+   server/database, pengecekan username/password ini bertujuan mencegah
+   pengunjung biasa membuka panel secara tidak sengaja. Untuk keamanan
+   tingkat lanjut (misalnya jika website akan dipindahkan ke hosting
+   dengan banyak operator), sebaiknya ditambahkan autentikasi sisi-server.
+   Username dan password dapat diubah kapan saja melalui menu
+   Pengaturan → Keamanan Akun setelah berhasil masuk. */
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var u = document.getElementById("opUsername").value.trim();
+  var p = document.getElementById("opPassword").value;
+  if(u === state.akun.username && p === state.akun.password){
+    setLoggedIn(true);
+    document.getElementById("loginError").style.display = "none";
+    document.getElementById("loginForm").reset();
+    showDashboard();
+  }else{
+    document.getElementById("loginError").style.display = "block";
+  }
+});
+document.getElementById("logoutBtn").addEventListener("click", function(){
+  setLoggedIn(false);
+  location.hash = "#beranda";
+});
+
+/* ---------- Tab navigasi panel operator ---------- */
+document.getElementById("opNav").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-tab]");
+  if(!btn) return;
+  document.querySelectorAll("#opNav button").forEach(function(b){ b.classList.remove("active"); });
+  btn.classList.add("active");
+  var tab = btn.getAttribute("data-tab");
+  document.querySelectorAll(".op-panel").forEach(function(p){ p.classList.remove("active"); });
+  document.querySelector('.op-panel[data-panel="'+tab+'"]').classList.add("active");
+});
+
+/* ---------- Utilitas file gambar -> base64 ---------- */
+function readImageFile(fileInput, callback){
+  var file = fileInput.files && fileInput.files[0];
+  if(!file){ callback(null); return; }
+  var reader = new FileReader();
+  reader.onload = function(ev){ callback(ev.target.result); };
+  reader.readAsDataURL(file);
+}
+function bindPreview(fileInputId, previewId){
+  document.getElementById(fileInputId).addEventListener("change", function(){
+    readImageFile(this, function(dataUrl){
+      if(dataUrl) document.getElementById(previewId).src = dataUrl;
+    });
+  });
+}
+["slider","sambutan","berita","potensi","toko","galeri","logo"].forEach(function(key){
+  bindPreview(key+"File", key+"Preview");
+});
+
+function showToast(msg){
+  var t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ============================================================
+   ADMIN: RENDER DAFTAR (list) DI SETIAP TAB
+   ============================================================ */
+function renderAdminAll(){
+  fillSettingForm();
+  fillStatForm();
+  fillSambutanForm();
+  fillKontakForm();
+  fillSecurityForm();
+  renderSliderList();
+  renderBeritaAdminList();
+  renderPotensiAdminList();
+  renderTokoAdminList();
+  renderGaleriAdminList();
+}
+
+function listItemRow(thumb, title, sub, onEdit, onDelete){
+  var row = document.createElement("div");
+  row.className = "op-list-item";
+  row.innerHTML =
+    '<img class="op-list-thumb" src="'+(thumb||PH_CARD)+'">'+
+    '<div class="op-list-info"><b>'+esc(title)+'</b><span>'+esc(sub||"")+'</span></div>'+
+    '<div class="op-list-actions">'+
+      (onEdit ? '<button class="op-edit-btn" title="Ubah"><i class="fa-solid fa-pen"></i></button>' : '') +
+      '<button class="op-del-btn" title="Hapus"><i class="fa-solid fa-trash"></i></button>'+
+    '</div>';
+  if(onEdit) row.querySelector(".op-edit-btn").addEventListener("click", onEdit);
+  row.querySelector(".op-del-btn").addEventListener("click", onDelete);
+  return row;
+}
+
+/* ---- Slider ---- */
+document.getElementById("sliderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  readImageFile(document.getElementById("sliderFile"), function(dataUrl){
+    state.slider.push({ id:uid("s"), judul:document.getElementById("sliderJudul").value.trim(), foto:dataUrl || "" });
+    saveState(); renderHero(); renderSliderList(); showToast("Slide berhasil ditambahkan");
+    e.target.reset(); document.getElementById("sliderPreview").src = "";
+  });
+});
+function renderSliderList(){
+  var wrap = document.getElementById("sliderList"); wrap.innerHTML = "";
+  if(!state.slider.length){ wrap.innerHTML = '<p style="font-size:13.5px;color:var(--coklat-muda);">Belum ada slide.</p>'; return; }
+  state.slider.forEach(function(s){
+    wrap.appendChild(listItemRow(s.foto, s.judul, "", null, function(){
+      if(confirm("Hapus slide ini?")){
+        state.slider = state.slider.filter(function(x){ return x.id !== s.id; });
+        saveState(); renderHero(); renderSliderList(); showToast("Slide dihapus");
+      }
+    }));
+  });
+}
+
+/* ---- Statistik ---- */
+function fillStatForm(){
+  document.getElementById("statPenduduk").value = state.statistik.penduduk;
+  document.getElementById("statKK").value = state.statistik.kk;
+  document.getElementById("statLaki").value = state.statistik.laki;
+  document.getElementById("statPerempuan").value = state.statistik.perempuan;
+}
+document.getElementById("statForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.statistik = {
+    penduduk:Number(document.getElementById("statPenduduk").value)||0,
+    kk:Number(document.getElementById("statKK").value)||0,
+    laki:Number(document.getElementById("statLaki").value)||0,
+    perempuan:Number(document.getElementById("statPerempuan").value)||0
+  };
+  saveState(); renderStats(); showToast("Statistik tersimpan");
+});
+
+/* ---- Sambutan ---- */
+function fillSambutanForm(){
+  document.getElementById("sambutanPreview").src = state.sambutan.foto || PH_PERSON;
+  document.getElementById("sambutanNamaInput").value = state.sambutan.nama;
+  document.getElementById("sambutanJabatanInput").value = state.sambutan.jabatan;
+  document.getElementById("sambutanTeksInput").value = state.sambutan.teks;
+}
+document.getElementById("sambutanForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  readImageFile(document.getElementById("sambutanFile"), function(dataUrl){
+    state.sambutan = {
+      foto: dataUrl || state.sambutan.foto,
+      nama: document.getElementById("sambutanNamaInput").value.trim() || state.sambutan.nama,
+      jabatan: document.getElementById("sambutanJabatanInput").value.trim() || state.sambutan.jabatan,
+      teks: document.getElementById("sambutanTeksInput").value.trim() || state.sambutan.teks
+    };
+    saveState(); renderSambutan(); showToast("Sambutan tersimpan");
+  });
+});
+
+/* ---- Berita ---- */
+document.getElementById("beritaForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var editId = document.getElementById("beritaEditId").value;
+  readImageFile(document.getElementById("beritaFile"), function(dataUrl){
+    var data = {
+      judul: document.getElementById("beritaJudul").value.trim(),
+      tanggal: document.getElementById("beritaTanggal").value,
+      isi: document.getElementById("beritaIsi").value.trim()
+    };
+    if(editId){
+      var item = state.berita.find(function(b){ return b.id === editId; });
+      if(item){ item.judul = data.judul; item.tanggal = data.tanggal; item.isi = data.isi; if(dataUrl) item.foto = dataUrl; }
+      showToast("Berita diperbarui");
+    }else{
+      data.id = uid("b"); data.foto = dataUrl || "";
+      state.berita.push(data);
+      showToast("Berita ditambahkan");
+    }
+    saveState(); renderBerita(); renderBeritaAdminList(); resetBeritaForm();
+  });
+});
+document.getElementById("beritaCancelEdit").addEventListener("click", resetBeritaForm);
+function resetBeritaForm(){
+  document.getElementById("beritaForm").reset();
+  document.getElementById("beritaEditId").value = "";
+  document.getElementById("beritaFormTitle").textContent = "Tambah Berita";
+  document.getElementById("beritaCancelEdit").style.display = "none";
+  document.getElementById("beritaPreview").src = "";
+}
+function renderBeritaAdminList(){
+  var wrap = document.getElementById("beritaList"); wrap.innerHTML = "";
+  if(!state.berita.length){ wrap.innerHTML = '<p style="font-size:13.5px;color:var(--coklat-muda);">Belum ada berita.</p>'; return; }
+  state.berita.slice().sort(function(a,b){return (b.tanggal||"").localeCompare(a.tanggal||"");}).forEach(function(b){
+    wrap.appendChild(listItemRow(b.foto, b.judul, fmtTanggal(b.tanggal), function(){
+      document.getElementById("beritaEditId").value = b.id;
+      document.getElementById("beritaJudul").value = b.judul;
+      document.getElementById("beritaTanggal").value = b.tanggal;
+      document.getElementById("beritaIsi").value = b.isi;
+      document.getElementById("beritaPreview").src = b.foto || "";
+      document.getElementById("beritaFormTitle").textContent = "Ubah Berita";
+      document.getElementById("beritaCancelEdit").style.display = "inline-flex";
+      document.querySelector('.op-panel[data-panel="berita"] .op-card').scrollIntoView({behavior:"smooth", block:"start"});
+    }, function(){
+      if(confirm("Hapus berita ini?")){
+        state.berita = state.berita.filter(function(x){ return x.id !== b.id; });
+        saveState(); renderBerita(); renderBeritaAdminList(); showToast("Berita dihapus");
+      }
+    }));
+  });
+}
+
+/* ---- Potensi & Wisata ---- */
+document.getElementById("potensiForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var editId = document.getElementById("potensiEditId").value;
+  readImageFile(document.getElementById("potensiFile"), function(dataUrl){
+    var data = {
+      judul: document.getElementById("potensiJudul").value.trim(),
+      kategori: document.getElementById("potensiKategori").value,
+      deskripsi: document.getElementById("potensiDeskripsi").value.trim()
+    };
+    if(editId){
+      var item = state.potensi.find(function(p){ return p.id === editId; });
+      if(item){ item.judul = data.judul; item.kategori = data.kategori; item.deskripsi = data.deskripsi; if(dataUrl) item.foto = dataUrl; }
+      showToast("Data diperbarui");
+    }else{
+      data.id = uid("p"); data.foto = dataUrl || "";
+      state.potensi.push(data);
+      showToast("Potensi/wisata ditambahkan");
+    }
+    saveState(); renderPotensi(); renderPotensiAdminList(); resetPotensiForm();
+  });
+});
+document.getElementById("potensiCancelEdit").addEventListener("click", resetPotensiForm);
+function resetPotensiForm(){
+  document.getElementById("potensiForm").reset();
+  document.getElementById("potensiEditId").value = "";
+  document.getElementById("potensiFormTitle").textContent = "Tambah Potensi/Wisata";
+  document.getElementById("potensiCancelEdit").style.display = "none";
+  document.getElementById("potensiPreview").src = "";
+}
+function renderPotensiAdminList(){
+  var wrap = document.getElementById("potensiList"); wrap.innerHTML = "";
+  if(!state.potensi.length){ wrap.innerHTML = '<p style="font-size:13.5px;color:var(--coklat-muda);">Belum ada data.</p>'; return; }
+  state.potensi.forEach(function(p){
+    wrap.appendChild(listItemRow(p.foto, p.judul, p.kategori, function(){
+      document.getElementById("potensiEditId").value = p.id;
+      document.getElementById("potensiJudul").value = p.judul;
+      document.getElementById("potensiKategori").value = p.kategori;
+      document.getElementById("potensiDeskripsi").value = p.deskripsi;
+      document.getElementById("potensiPreview").src = p.foto || "";
+      document.getElementById("potensiFormTitle").textContent = "Ubah Potensi/Wisata";
+      document.getElementById("potensiCancelEdit").style.display = "inline-flex";
+      document.querySelector('.op-panel[data-panel="potensi"] .op-card').scrollIntoView({behavior:"smooth", block:"start"});
+    }, function(){
+      if(confirm("Hapus data ini?")){
+        state.potensi = state.potensi.filter(function(x){ return x.id !== p.id; });
+        saveState(); renderPotensi(); renderPotensiAdminList(); showToast("Data dihapus");
+      }
+    }));
+  });
+}
+
+/* ---- Toko & UMKM ---- */
+document.getElementById("tokoForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var editId = document.getElementById("tokoEditId").value;
+  readImageFile(document.getElementById("tokoFile"), function(dataUrl){
+    var data = {
+      nama: document.getElementById("tokoNama").value.trim(),
+      kategori: document.getElementById("tokoKategori").value,
+      harga: Number(document.getElementById("tokoHarga").value) || 0,
+      satuan: document.getElementById("tokoSatuan").value.trim(),
+      stok: document.getElementById("tokoStok").value,
+      deskripsi: document.getElementById("tokoDeskripsi").value.trim()
+    };
+    if(editId){
+      var item = state.toko.find(function(t){ return t.id === editId; });
+      if(item){
+        item.nama = data.nama; item.kategori = data.kategori; item.harga = data.harga;
+        item.satuan = data.satuan; item.stok = data.stok; item.deskripsi = data.deskripsi;
+        if(dataUrl) item.foto = dataUrl;
+      }
+      showToast("Produk diperbarui");
+    }else{
+      data.id = uid("t"); data.foto = dataUrl || "";
+      state.toko.push(data);
+      showToast("Produk ditambahkan ke Toko Desa");
+    }
+    saveState(); renderToko(); renderTokoAdminList(); resetTokoForm();
+  });
+});
+document.getElementById("tokoCancelEdit").addEventListener("click", resetTokoForm);
+function resetTokoForm(){
+  document.getElementById("tokoForm").reset();
+  document.getElementById("tokoEditId").value = "";
+  document.getElementById("tokoFormTitle").textContent = "Tambah Produk";
+  document.getElementById("tokoCancelEdit").style.display = "none";
+  document.getElementById("tokoPreview").src = "";
+}
+function renderTokoAdminList(){
+  var wrap = document.getElementById("tokoList"); wrap.innerHTML = "";
+  if(!state.toko.length){ wrap.innerHTML = '<p style="font-size:13.5px;color:var(--coklat-muda);">Belum ada produk.</p>'; return; }
+  state.toko.forEach(function(t){
+    wrap.appendChild(listItemRow(t.foto, t.nama, t.kategori + " · " + rupiah(t.harga) + "/" + t.satuan + " · " + t.stok, function(){
+      document.getElementById("tokoEditId").value = t.id;
+      document.getElementById("tokoNama").value = t.nama;
+      document.getElementById("tokoKategori").value = t.kategori;
+      document.getElementById("tokoHarga").value = t.harga;
+      document.getElementById("tokoSatuan").value = t.satuan;
+      document.getElementById("tokoStok").value = t.stok;
+      document.getElementById("tokoDeskripsi").value = t.deskripsi;
+      document.getElementById("tokoPreview").src = t.foto || "";
+      document.getElementById("tokoFormTitle").textContent = "Ubah Produk";
+      document.getElementById("tokoCancelEdit").style.display = "inline-flex";
+      document.querySelector('.op-panel[data-panel="toko"] .op-card').scrollIntoView({behavior:"smooth", block:"start"});
+    }, function(){
+      if(confirm("Hapus produk ini dari Toko Desa?")){
+        state.toko = state.toko.filter(function(x){ return x.id !== t.id; });
+        saveState(); renderToko(); renderTokoAdminList(); showToast("Produk dihapus");
+      }
+    }));
+  });
+}
+
+/* ---- Keamanan Akun (ubah username & password operator) ---- */
+function fillSecurityForm(){
+  document.getElementById("secNewUser").value = state.akun.username;
+  document.getElementById("secOldPass").value = "";
+  document.getElementById("secNewPass").value = "";
+  document.getElementById("secNewPass2").value = "";
+  document.getElementById("secError").style.display = "none";
+}
+document.getElementById("securityForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var oldPass = document.getElementById("secOldPass").value;
+  var newUser = document.getElementById("secNewUser").value.trim();
+  var newPass = document.getElementById("secNewPass").value;
+  var newPass2 = document.getElementById("secNewPass2").value;
+  var errEl = document.getElementById("secError");
+  if(oldPass !== state.akun.password || !newUser || newPass.length < 6 || newPass !== newPass2){
+    errEl.style.display = "block";
+    return;
+  }
+  errEl.style.display = "none";
+  state.akun = { username:newUser, password:newPass };
+  saveState();
+  fillSecurityForm();
+  showToast("Username dan password berhasil diperbarui");
+});
+
+/* ---- Galeri ---- */
+document.getElementById("galeriForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  readImageFile(document.getElementById("galeriFile"), function(dataUrl){
+    if(!dataUrl){ showToast("Pilih foto terlebih dahulu"); return; }
+    state.galeri.push({ id:uid("g"), foto:dataUrl, keterangan:document.getElementById("galeriKeterangan").value.trim() });
+    saveState(); renderGaleri(); renderGaleriAdminList(); showToast("Foto ditambahkan ke galeri");
+    e.target.reset(); document.getElementById("galeriPreview").src = "";
+  });
+});
+function renderGaleriAdminList(){
+  var wrap = document.getElementById("galeriList"); wrap.innerHTML = "";
+  if(!state.galeri.length){ wrap.innerHTML = '<p style="font-size:13.5px;color:var(--coklat-muda);">Belum ada foto.</p>'; return; }
+  state.galeri.forEach(function(g){
+    wrap.appendChild(listItemRow(g.foto, g.keterangan || "(tanpa keterangan)", "", null, function(){
+      if(confirm("Hapus foto ini?")){
+        state.galeri = state.galeri.filter(function(x){ return x.id !== g.id; });
+        saveState(); renderGaleri(); renderGaleriAdminList(); showToast("Foto dihapus");
+      }
+    }));
+  });
+}
+
+/* ---- Kontak ---- */
+function fillKontakForm(){
+  var k = state.kontak;
+  document.getElementById("kontakAlamatInput").value = k.alamat;
+  document.getElementById("kontakTelpInput").value = k.telp;
+  document.getElementById("kontakEmailInput").value = k.email;
+  document.getElementById("kontakJamInput").value = k.jam;
+  document.getElementById("kontakMapsInput").value = k.mapsEmbed;
+  document.getElementById("sosmedFacebook").value = k.facebook;
+  document.getElementById("sosmedInstagram").value = k.instagram;
+  document.getElementById("sosmedYoutube").value = k.youtube;
+  document.getElementById("sosmedWhatsapp").value = k.whatsapp;
+}
+document.getElementById("kontakForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.kontak = {
+    alamat: document.getElementById("kontakAlamatInput").value.trim(),
+    telp: document.getElementById("kontakTelpInput").value.trim(),
+    email: document.getElementById("kontakEmailInput").value.trim(),
+    jam: document.getElementById("kontakJamInput").value.trim(),
+    mapsEmbed: document.getElementById("kontakMapsInput").value.trim(),
+    facebook: document.getElementById("sosmedFacebook").value.trim(),
+    instagram: document.getElementById("sosmedInstagram").value.trim(),
+    youtube: document.getElementById("sosmedYoutube").value.trim(),
+    whatsapp: document.getElementById("sosmedWhatsapp").value.trim()
+  };
+  saveState(); renderKontak(); showToast("Kontak tersimpan");
+});
+
+/* ---- Pengaturan umum ---- */
+function fillSettingForm(){
+  var p = state.pengaturan;
+  document.getElementById("logoPreview").src = p.logo || PH_LOGO;
+  document.getElementById("settingNamaDesa").value = p.namaDesa;
+  document.getElementById("settingSubDesa").value = p.subDesa;
+  document.getElementById("settingHeroTitle").value = p.heroTitle;
+  document.getElementById("settingHeroDesc").value = p.heroDesc;
+  document.getElementById("settingProfilDesc").value = p.profilDesc;
+  document.getElementById("settingVisi").value = p.visi;
+  document.getElementById("settingMisi").value = p.misi;
+}
+document.getElementById("settingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  readImageFile(document.getElementById("logoFile"), function(dataUrl){
+    state.pengaturan = {
+      namaDesa: document.getElementById("settingNamaDesa").value.trim() || state.pengaturan.namaDesa,
+      subDesa: document.getElementById("settingSubDesa").value.trim(),
+      logo: dataUrl || state.pengaturan.logo,
+      heroTitle: document.getElementById("settingHeroTitle").value.trim(),
+      heroDesc: document.getElementById("settingHeroDesc").value.trim(),
+      profilDesc: document.getElementById("settingProfilDesc").value.trim(),
+      visi: document.getElementById("settingVisi").value.trim(),
+      misi: document.getElementById("settingMisi").value.trim()
+    };
+    saveState(); renderIdentitas(); showToast("Pengaturan tersimpan");
+  });
+});
+
+document.getElementById("resetDataBtn").addEventListener("click", function(){
+  if(confirm("Yakin ingin mengembalikan semua data ke pengaturan awal? Semua foto dan teks yang sudah diubah akan hilang.")){
+    state = defaultState();
+    saveState(); renderPublic(); renderAdminAll(); showToast("Data dikembalikan ke awal");
+  }
+});
+
+/* ============================================================
+   EFEK VISUAL: navbar scroll & reveal-on-scroll
+   ============================================================ */
+window.addEventListener("scroll", function(){
+  var nav = document.querySelector(".navbar");
+  if(!nav) return;
+  if(window.scrollY > 12){ nav.classList.add("scrolled"); } else { nav.classList.remove("scrolled"); }
+}, {passive:true});
+
+function initRevealObserver(){
+  var targets = document.querySelectorAll(
+    ".section-head, .sambutan-grid, .vm-card, .card, .product-card, .gallery-item, .stat-card, .kontak-grid > *"
+  );
+  if(!("IntersectionObserver" in window)){
+    targets.forEach(function(el){ el.classList.add("reveal","in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12, rootMargin:"0px 0px -40px 0px" });
+  targets.forEach(function(el){
+    if(!el.classList.contains("reveal")){ el.classList.add("reveal"); }
+    io.observe(el);
+  });
+}
+/* Amati ulang setiap kali konten publik dirender ulang (mis. setelah operator menyimpan perubahan) */
+var _origRenderPublic = renderPublic;
+renderPublic = function(){
+  _origRenderPublic.apply(this, arguments);
+  setTimeout(initRevealObserver, 60);
+};
+
+/* ============================================================
+   INISIALISASI
+   ============================================================ */
+renderPublic();
+renderVisitCounter();
+routeHash();
+
+})();
+</script>
+</body>
+</html>
